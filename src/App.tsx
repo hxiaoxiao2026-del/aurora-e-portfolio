@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CaseDetailModal } from './components/CaseDetailModal';
 import { CaseShowcaseSection } from './components/CaseShowcaseSection';
+import { CloudAiEventTeardownSection } from './components/CloudAiEventTeardownSection';
 import { ContactFooter } from './components/ContactFooter';
 import { ExperienceSection } from './components/ExperienceSection';
 import { HeroSection } from './components/HeroSection';
@@ -29,6 +30,7 @@ export default function App() {
         <CaseShowcaseSection onSelectCase={setSelectedCase} />
         <VisualCraftSection />
         <MethodologyAndAiSection />
+        <CloudAiEventTeardownSection />
         <ExperienceSection />
       </main>
       <ContactFooter />

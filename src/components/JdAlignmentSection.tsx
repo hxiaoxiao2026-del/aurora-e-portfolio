@@ -86,6 +86,22 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
                 {activeDimension.auroraCapability}
               </p>
 
+              {activeDimension.featureImage && (
+                <figure className="mt-5">
+                  <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#E6EDF6] bg-[#12151C]">
+                    <img
+                      src={activeDimension.featureImage.url}
+                      alt={activeDimension.featureImage.caption}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-[11px] text-[#7D889B] leading-relaxed">
+                    {activeDimension.featureImage.caption}
+                  </figcaption>
+                </figure>
+              )}
+
               {activeDimension.calibrationNote && (
                 <p className="mt-5 pt-4 border-t border-dashed border-[#D6E1F0] text-xs text-[#7D889B] leading-relaxed">
                   {activeDimension.calibrationNote}

@@ -28,7 +28,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-16 sm:py-22 bg-gradient-to-b from-[#F4F8FE] via-[#F7FAFF] to-white border-y border-[#E6EDF6]"
+      className="py-16 sm:py-22 bg-white"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -36,7 +36,7 @@ export function ExperienceSection() {
           <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
             <div>
               <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#1449B8] uppercase">
-                05 · Career & Education
+                06 · Career & Education
               </p>
               <h2 className="mt-2.5 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
                 职业履历与{' '}

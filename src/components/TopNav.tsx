@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { href: '#cases', label: '核心战役' },
   { href: '#craft', label: '视听展厅' },
   { href: '#methodology', label: 'AI 与方法' },
+  { href: '#cloud-ai-teardown', label: '云与 AI 拆解' },
   { href: '#experience', label: '履历' },
 ];
 

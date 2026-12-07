@@ -51,7 +51,7 @@ export function ContactFooter() {
             {/* Left Direct Contact Details */}
             <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#1449B8] uppercase">
-                06 · Interview & Direct Contact
+                07 · Interview & Direct Contact
               </p>
               <h2 className="mt-3 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
                 期待与您交流{' '}

@@ -4,6 +4,7 @@ export const PORTFOLIO_B_ASSETS = 'https://hxiaoxiao2026-del.github.io/aurora-B-
 export const PORTFOLIO_C_ROOT = 'https://hxiaoxiao2026-del.github.io/aurora-C-portfolio';
 export const YUNNAN_4K_COVER_URL = `${import.meta.env.BASE_URL}assets/aistudio/image_94429f23.png`;
 export const CASE_01_COVER_URL = `${import.meta.env.BASE_URL}assets/aistudio/image_0313dbc4.png`;
+export const A810_LAUNCH_STAGE_URL = `${import.meta.env.BASE_URL}assets/aistudio/image_deca4bd6.png`;
 
 export const CANDIDATE_PROFILE = {
   name: '黄友情',
@@ -60,6 +61,10 @@ export interface JdDimension {
   tabLabel: string;
   jdTitle: string;
   auroraCapability: string;
+  featureImage?: {
+    url: string;
+    caption: string;
+  };
   keyProofs: JdProofItem[];
   calibrationNote?: string;
   evidenceLinks: { label: string; url: string }[];
@@ -99,22 +104,35 @@ export const JD_DIMENSIONS: JdDimension[] = [
   {
     id: 'cross-industry-ip',
     number: '02',
-    tabLabel: '跨界 IP 事件',
-    jdTitle: '体育、艺术与科技媒体跨界事件全案',
+    tabLabel: '大事件与跨界',
+    jdTitle: '旗舰发布会、海外户外大牌与跨界 IP 事件',
     auroraCapability:
-      '兼具 4A 国民明星 TVC 与科技品牌艺术跨界双栖操盘力，擅长把硬核参数转译为大众愿转发的情绪故事线。',
+      '打通旗舰发布会、艺术/体育跨界与海外户外大牌/交通媒体全链路，把硬核硬件实力转化为高审美、高破圈的品牌大事件。',
+    featureImage: {
+      url: A810_LAUNCH_STAGE_URL,
+      caption:
+        '70mai A810「影像至上，索见不凡」旗舰发布会光学标定影棚舞台实景（2023.05）',
+    },
     keyProofs: [
       {
-        lead: 'A810 摄影跨界 · 6,000万+ PV',
-        detail: '联手陈荣辉与《南疆行》6,000km 实测，对接国家地理与影像上海艺博会（复盘口径）。',
+        lead: 'A810「影像至上，索见不凡」旗舰发布会',
+        detail:
+          '2023.05 行业首发索尼 STARVIS 2 IMX678 与自研 MCSS 色彩算法，以光学标定巨幕影棚实景打破参数堆砌，助推 618 预售登顶品类前列。',
       },
       {
-        lead: 'M800《云南色彩之旅》· 400万+ PV',
-        detail: '联动数字尾巴以云南多地貌无修 4K 实拍直证影像实力（复盘口径）。',
+        lead: '70mai 海外户外广告牌与交通媒体',
+        detail:
+          '围绕全球 100+ 国家出海版图，协同东南亚（马来西亚/泰国/越南）及欧洲重点市场核心干道户外大牌、城市主干道公交车身与车展展陈统一视觉落地。',
       },
       {
-        lead: '国民明星 15s 跨界 TVC',
-        detail: '深度操盘顺丰同城 × 苏炳添、德业 × 海清从比稿提案到成片落地。',
+        lead: 'A810 艺术跨界 · 6,000万+ PV',
+        detail:
+          '联手摄影大师陈荣辉与《南疆行》6,000km 实测，对接国家地理与影像上海艺博会。',
+      },
+      {
+        lead: '明星 15s 跨界 TVC & 云南色彩专题',
+        detail:
+          '操盘顺丰同城 × 苏炳添、德业 × 海清品牌 TVC，及 M800 × 数字尾巴《云南色彩之旅》（400万+ PV）。',
       },
     ],
     evidenceLinks: [
@@ -162,10 +180,15 @@ export const JD_DIMENSIONS: JdDimension[] = [
     id: 'visual-ooh-transfer',
     number: '04',
     tabLabel: '视觉与高频触点',
-    jdTitle: '大画幅审美、15s 钩子与 To B/C 叙事',
+    jdTitle: '大画幅审美、海外 OOH 与 To B/C 叙事',
     auroraCapability:
-      '4A 影视工业底座 + 1,000+ 商业视觉把关，拒绝模板化行活；覆盖消费明星大片与西门子/中联重科 To B 专业影片。',
+      '4A 影视工业底座 + 1,000+ 商业视觉把关，覆盖 A810 影棚巨幕、海外户外大牌/交通媒体、明星大片与西门子/中联重科 To B 影片。',
     keyProofs: [
+      {
+        lead: '海外户外大牌与高频出行触点',
+        detail:
+          '协同 70mai 东南亚与欧洲等重点海外市场户外广告牌、越南主干道公交车身及车展大屏，沉淀 3 秒强记忆大画幅视觉把控力。',
+      },
       {
         lead: '70mai 官网与 4K 平台首创',
         detail: '主导品牌国内官网重构并首创 4K 实拍影像平台，把关全平台视觉底线。',
@@ -174,13 +197,7 @@ export const JD_DIMENSIONS: JdDimension[] = [
         lead: '17 支品牌片 · 103 张商业海报',
         detail: '站内直接展映 7 支高清代表片与大画幅海报，一眼检验创意与排版水准。',
       },
-      {
-        lead: '3 秒视觉钩子迁移力',
-        detail: '提炼强记忆核心主张，可快速延展至机场商旅大屏与高频户外点位。',
-      },
     ],
-    calibrationNote:
-      '能力边界说明：过往实证集中于大画幅海报、15s TVC 与官网体验，面向大型户外大屏可快速复用既有 3 秒记忆钩子方法。',
     evidenceLinks: [
       {
         label: '查看「103 张平面海报库」',
@@ -312,10 +329,10 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     title: '70mai A810 × 陈荣辉 ×《南疆行》& M800《云南色彩之旅》',
     subtitle: '把硬件参数做成大众爱转发的公路影像美学事件，并以六维复盘拉动迭代旗舰转化翻倍',
     roleAndPeriod: '联合宣发与 GTM 核心主策划 · 七十迈',
-    jdTags: ['6,400万+ PV 跨界事件', '陈荣辉 & 影像艺博会', 'PCWorld 交叉复盘', 'A810 Pro 转化 +269.85%'],
+    jdTags: ['A810 旗舰发布会', '6,400万+ PV 跨界事件', '海外 OOH 视觉协同', 'A810 Pro 转化 +269.85%'],
     heroMetric: '6,400万+ PV · +269.85%',
     heroMetricNote:
-      'A810 摄影合作 6,000万+ PV + M800 400万+ PV（复盘口径）；复盘方法论落地 A810 Pro 改版首月京东转化 +269.85%、天猫 +115.63%',
+      'A810 旗舰发布与摄影跨界 6,000万+ PV + M800 400万+ PV（复盘口径）；复盘落地 A810 Pro 首月京东转化 +269.85%、天猫 +115.63%',
     coverImage: CASE_01_COVER_URL,
     coverFit: 'cover',
     videoPreview: {
@@ -327,6 +344,11 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
       durationNote: 'B站 1080p 高清原片直出',
     },
     galleryImages: [
+      {
+        url: A810_LAUNCH_STAGE_URL,
+        caption: '70mai A810「影像至上，索见不凡」4K 旗舰发布会光学标定巨幕影棚实景（2023.05）',
+        fit: 'cover',
+      },
       {
         url: `${PORTFOLIO_ROOT}/projects/video-tvc/curated/4-cover-1120.webp`,
         caption: '70mai A810 × 纪实摄影大师陈荣辉跨界态度短片主画面',
@@ -356,9 +378,9 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     challenge:
       '旗舰车载影像长期陷入“堆芯片参数”的同质化行活，用户无感且不愿转发；同时 4K 实拍画质极易在电商详情页被压缩失真，海外评测亦指出前后双录画质预期差与价格口径混杂问题。',
     strategyAndActions: [
-      '社会情绪与高阶艺术破圈：切入“公路人文大片”天然社交情绪，联手摄影大师陈荣辉定调艺术审美，对接影像上海艺术博览会与国家地理探讨 4K 展陈；联合中关村在线完成 6,000 公里《南疆行》13 项实拍验证，并将范式延续至 M800 × 数字尾巴《云南色彩之旅》。',
-      '能演示 vs 能承诺边界复盘：上市后逐条核对官网、详情页与海外 PCWorld 评测，精准诊断 4 处转化摩擦（网盘原片跳转摩擦、前 4K 后 1080P 预期差、848 元/699 元双价口径、配件总价门槛）。',
-      '复盘反哺下一代实战验证：将“用户语言 + 首屏嵌入式对比 + 透明参数承诺”完整落地至 A810 Pro 详情页改版，以真实成交数据验证策略有效性。',
+      'A810 旗舰发布会与全球视觉定调：2023.05 围绕「影像至上，索见不凡」主题首发索尼 STARVIS 2 IMX678 与自研 MCSS 算法，以光学标定巨幕影棚实景拉满科技质感，并协同东南亚/欧洲等海外核心市场户外大牌与交通媒体统一大画幅视觉。',
+      '社会情绪与高阶艺术破圈：切入“公路人文大片”天然社交情绪，联手摄影大师陈荣辉定调艺术审美，对接影像上海艺术博览会与国家地理；联合中关村在线完成 6,000km《南疆行》实测，并延续至 M800 × 数字尾巴《云南色彩之旅》。',
+      '能演示 vs 能承诺复盘反哺：逐条核对官网、详情页与海外 PCWorld 评测定位 4 处转化摩擦，将“用户语言 + 首屏嵌入式对比 + 透明参数承诺”落地 A810 Pro 改版，以首月成交跃升验证策略闭环。',
     ],
     pmAndRiskControl:
       '从 0–100 统筹媒体共创、长途实测拍摄、摄影师访谈片监制与电商转化承接；在复盘体系中严格分离先行指标（样片有效播放/商详访问）与滞后指标（净销量/毛利/退货率），避免虚荣指标自嗨。',
@@ -899,11 +921,11 @@ export const AI_WORKFLOW_ITEMS = [
 export const TRANSFER_BRIDGES = [
   {
     fromLabel: '已有实证',
-    fromTitle: '103 张商业海报 × 15s 明星 TVC × 官网中枢',
+    fromTitle: 'A810 发布会巨幕 × 海外户外大牌/交通媒体 × 103 张海报',
     toLabel: '快速迁移至',
     toTitle: '商旅枢纽大屏与全球高频户外触点',
     rationale:
-      '擅长 3 秒内建立强视觉钩子与极简主张，可直接复用至机场大屏、核心商圈户外策划及代理商视觉验收。',
+      '兼具 70mai 东南亚/欧洲海外户外大牌与交通媒体落地经验及 15s TVC 节奏把控，擅长 3 秒建立强视觉钩子与大屏验收标准。',
   },
   {
     fromLabel: '已有实证',
@@ -912,6 +934,110 @@ export const TRANSFER_BRIDGES = [
     toTitle: '云计算与生成式 AI 品牌事件及三端转译',
     rationale:
       '兼具工业/医疗 B2B 信赖表达与大众情感破圈力，叠加一线 AI 工具体感，可快速转译复杂云与 AI 技术价值。',
+  },
+];
+
+/* ================= Cloud & AI Brand Event Teardown ================= */
+export interface CloudAiBenchmarkEvent {
+  id: string;
+  index: string;
+  name: string;
+  org: string;
+  cadence: string;
+  positioning: string;
+  structure: string;
+  trustEngine: string;
+  blindSpot: string;
+  takeaway: string;
+}
+
+export interface CloudAiPlaybookJudgment {
+  index: string;
+  tag: string;
+  headline: string;
+  industryPain: string;
+  myPlaybook: string;
+  provenAnchor: string;
+}
+
+export const CLOUD_AI_BENCHMARKS: CloudAiBenchmarkEvent[] = [
+  {
+    id: 'volcengine-force',
+    index: '01',
+    name: 'FORCE 原动力大会',
+    org: '火山引擎',
+    cadence: '春 / 冬双峰脉冲',
+    positioning: 'API 性价比破局者 × C 端爆款反哺 B 端',
+    structure: '主论坛定调模型降价与迭代；分论坛切 Agent/行业场景；场外配套互动体验区。',
+    trustEngine: '豆包破亿级 C 端体感 + 头部手机厂商联合背书，快速建立「好用且便宜」心智。',
+    blindSpot: '低价流量心智偏重，大型政企看重的安全合规与全栈稳健厚度仍待拉升。',
+    takeaway: '双脉冲节奏 + 国民级应用体感，是最快打穿大众与开发者认知的组合拳。',
+  },
+  {
+    id: 'alibaba-apsara',
+    index: '02',
+    name: '阿里云栖大会',
+    org: '阿里云',
+    cadence: '年度园区嘉年华 · 云栖小镇',
+    positioning: '全栈 AI 基础设施底座 × 产业数智化坐标',
+    structure: '算力底座 → 通义开源 → Agent → 产业落地纵深议程 + 科技展与极客嘉年华。',
+    trustEngine: '国家级算力底座 + 通义开源影响力 + 万级生态展商，稳住政企一把手信任。',
+    blindSpot: '议程庞杂、分论坛过多，单次发布的核心记忆点容易被稀释，圈外难记住。',
+    takeaway: '做大场域厚度时，必须切出 1 个 3 秒看懂的旗舰锚点，避免大而全失焦。',
+  },
+  {
+    id: 'aws-reinvent',
+    index: '03',
+    name: 'AWS re:Invent',
+    org: 'Amazon Web Services',
+    cadence: '5 天城市级接管 · 拉斯维加斯',
+    positioning: '全球云与 AI 工程标准 × 6 万+ Builders 朝圣地',
+    structure: '主题演讲定架构 + 数千场 Hands-on Labs 实操课 + 全城酒店与动线视觉包场。',
+    trustEngine: '把自研芯片、托管底座与全球合规放进现场实验室，让开发者跑通代码自发背书。',
+    blindSpot: '术语密度与工程门槛高，难以直接穿透泛大众与非技术 CXO 的情感共鸣。',
+    takeaway: '技术人群的信任只能靠「可上手验证的真东西」，绝不能用包装替代实测。',
+  },
+  {
+    id: 'openai-devday',
+    index: '04',
+    name: 'OpenAI DevDay',
+    org: 'OpenAI',
+    cadence: '1–2 天极简单主场 · 全球直播',
+    positioning: 'AGI 能力边界定义者 × 产品即营销范式',
+    structure: '砍掉冗长分论坛与赞助展位，聚焦「主旨演讲 + 无剪辑 Live Demo + Workshop」。',
+    trustEngine: '用实时语音 / Agent / 编码现场演示击穿预期，60 秒名场面引爆全球免费二创。',
+    blindSpot: '高度依赖代际领先窗口；进入政企私有化部署与交付深水区时，单靠 Demo 不够。',
+    takeaway: '无需 10 个平庸亮点，只需 1 个足以被录屏转发的「真机实演名场面」。',
+  },
+];
+
+export const CLOUD_AI_JUDGMENTS: CloudAiPlaybookJudgment[] = [
+  {
+    index: '01',
+    tag: '叙事破圈',
+    headline: '把「参数发布」做成 3 秒可体感、可二创的场景事件',
+    industryPain: '沉迷跑分、降价与术语堆砌，圈外看不懂、圈内记不住。',
+    myPlaybook:
+      '只押注 1 个真实业务或社会切口，配 15s 强钩子主视觉片 + 枢纽大屏极简大字报 + 60s 可录屏 Live Demo。',
+    provenAnchor: '复用：A810 发布会实拍破壁 · M800 云南 400W+ 内容 · 顺丰 15s 钩子',
+  },
+  {
+    index: '02',
+    tag: '信任分层',
+    headline: '拆出「政企溢价场」与「开发者实证场」，严守承诺红线',
+    industryPain: 'CXO 与开发者混场议程互相稀释，Demo 过度包装反噬口碑。',
+    myPlaybook:
+      'A 轨对政企讲安全底座与商业确定性；B 轨对开发者开沙箱与活原型，上线前严查「能演示 vs 能承诺」边界。',
+    provenAnchor: '复用：西门子/中联 B2B 叙事 · A810 透明复核 · Vibe Coding 活原型',
+  },
+  {
+    index: '03',
+    tag: '长尾复利',
+    headline: '用脉冲节奏 + 实体文创 + 双层指标，打破会后一周归零',
+    industryPain: '单场大会烧完预算即冷场，周边成耗材，线索沉淀难复盘。',
+    myPlaybook:
+      '升级为「年度双峰 + 季度沙龙」脉冲节奏，用高工艺 IP 周边进驻办公桌面，以先导互动 × 滞后转化闭环复盘。',
+    provenAnchor: '复用：70mai 年度 4 大脉冲 · MaiX 周边品控 · A810 Pro 转化复盘',
   },
 ];
 

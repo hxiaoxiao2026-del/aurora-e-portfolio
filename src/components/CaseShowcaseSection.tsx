@@ -71,8 +71,10 @@ export function CaseShowcaseSection({
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
           {filteredCases.map((item) => {
             const isHeroWide = activeCategory === 'all' && item.featured;
+            const isCompactTextCard = !item.coverImage;
+            const primaryExternalLink = item.externalLinks[0];
 
-            if (isHeroWide) {
+            if (isHeroWide && item.coverImage) {
               return (
                 <article
                   key={item.id}
@@ -135,15 +137,83 @@ export function CaseShowcaseSection({
                           查看站内深度复盘
                           <ArrowRight className="w-4 h-4 text-[#1449B8]" />
                         </button>
-                        <a
-                          href={item.externalLinks[0].url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
+                        {primaryExternalLink && (
+                          <a
+                            href={primaryExternalLink.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
+                          >
+                            原案卷
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            if (isCompactTextCard) {
+              const spanFullRow = activeCategory === 'all';
+              return (
+                <article
+                  key={item.id}
+                  className={`${
+                    spanFullRow ? 'lg:col-span-2' : ''
+                  } group bg-gradient-to-br from-[#F7FAFF] via-white to-[#F4F8FE] border border-[#E6EDF6] hover:border-[#C8D8EE] rounded-[26px] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-26px_rgba(20,56,128,0.14)]`}
+                >
+                  <div
+                    className={`p-6 sm:p-7 ${
+                      spanFullRow
+                        ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center'
+                        : 'space-y-4'
+                    }`}
+                  >
+                    <div className={spanFullRow ? 'lg:col-span-7' : ''}>
+                      <p className="font-mono text-xs text-[#7D889B]">
+                        <span className="text-[#D4830A] font-semibold">
+                          {item.number}
+                        </span>{' '}
+                        · {item.categoryLabel}
+                      </p>
+                      <h3 className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-[#12151C] leading-snug">
+                        <button
+                          type="button"
+                          onClick={() => onSelectCase(item)}
+                          className="text-left hover:text-[#1449B8] transition-colors cursor-pointer"
                         >
-                          原案卷
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                          {item.title}
+                        </button>
+                      </h3>
+                      <p className="mt-2 text-sm text-[#525D70] leading-[1.72]">
+                        {item.subtitle}
+                      </p>
+                    </div>
+
+                    <div
+                      className={`${
+                        spanFullRow
+                          ? 'lg:col-span-5 lg:border-l lg:border-[#E6EDF6] lg:pl-7'
+                          : 'pt-4 border-t border-[#E6EDF6]'
+                      } space-y-3`}
+                    >
+                      <p className="font-mono text-xs sm:text-[13px] font-bold text-[#1449B8] leading-relaxed tabular-nums">
+                        {(item.compactMetrics ?? [item.heroMetric]).join(' · ')}
+                      </p>
+                      <div className="flex items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onSelectCase(item)}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
+                        >
+                          查看置换模型复盘
+                          <ArrowRight className="w-4 h-4 text-[#1449B8]" />
+                        </button>
+                        <span className="text-xs text-[#7D889B]">
+                          品牌事件与跨界
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -157,20 +227,22 @@ export function CaseShowcaseSection({
                 className="group bg-white border border-[#E6EDF6] hover:border-[#C8D8EE] rounded-[26px] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-26px_rgba(20,56,128,0.14)]"
               >
                 <div>
-                  <div
-                    onClick={() => onSelectCase(item)}
-                    className="cursor-pointer overflow-hidden border-b border-[#E6EDF6]"
-                  >
-                    <ResilientImage
-                      src={item.coverImage}
-                      alt={item.title}
-                      fallbackTitle={item.title}
-                      fallbackSubtitle={item.subtitle}
-                      fit={item.coverFit ?? 'cover'}
-                      aspectClass="aspect-[16/9.6]"
-                      className="group-hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </div>
+                  {item.coverImage && (
+                    <div
+                      onClick={() => onSelectCase(item)}
+                      className="cursor-pointer overflow-hidden border-b border-[#E6EDF6]"
+                    >
+                      <ResilientImage
+                        src={item.coverImage}
+                        alt={item.title}
+                        fallbackTitle={item.title}
+                        fallbackSubtitle={item.subtitle}
+                        fit={item.coverFit ?? 'cover'}
+                        aspectClass="aspect-[16/9.6]"
+                        className="group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </div>
+                  )}
 
                   <div className="p-6 sm:p-7">
                     <div className="flex items-baseline justify-between gap-3">
@@ -198,6 +270,12 @@ export function CaseShowcaseSection({
                     <p className="mt-2.5 text-sm text-[#525D70] leading-[1.72] line-clamp-2">
                       {item.subtitle}
                     </p>
+
+                    {item.sportsNote && (
+                      <p className="mt-2.5 pt-2.5 border-t border-[#EDF2F9] text-xs text-[#525D70] leading-[1.68]">
+                        {item.sportsNote}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -210,15 +288,17 @@ export function CaseShowcaseSection({
                     阅读策略与 PM 细节
                     <ArrowRight className="w-4 h-4 text-[#1449B8]" />
                   </button>
-                  <a
-                    href={item.externalLinks[0].url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
-                  >
-                    原案卷
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  {primaryExternalLink && (
+                    <a
+                      href={primaryExternalLink.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
+                    >
+                      原案卷
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </article>
             );

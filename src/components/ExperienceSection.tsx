@@ -7,9 +7,7 @@ import {
 } from '../data/portfolioData';
 
 export function ExperienceSection() {
-  const [expandedIds, setExpandedIds] = useState<string[]>([
-    CAREER_TIMELINE[0].id,
-  ]);
+  const [expandedIds, setExpandedIds] = useState<string[]>(['70mai']);
 
   const allExpanded = expandedIds.length === CAREER_TIMELINE.length;
 
@@ -21,7 +19,7 @@ export function ExperienceSection() {
 
   const toggleAll = () => {
     setExpandedIds(
-      allExpanded ? [CAREER_TIMELINE[0].id] : CAREER_TIMELINE.map((e) => e.id)
+      allExpanded ? ['70mai'] : CAREER_TIMELINE.map((e) => e.id)
     );
   };
 
@@ -103,14 +101,16 @@ export function ExperienceSection() {
           <div className="lg:col-span-8 space-y-4">
             <div className="flex items-center justify-between gap-4 px-1">
               <p className="text-xs text-[#7D889B]">
-                默认展开最近 5.5 年主段经历，点击任意阶段可展开详情
+                默认展开 5.5 年核心甲方经历，点击任意阶段可展开详情
               </p>
               <button
                 type="button"
                 onClick={toggleAll}
                 className="text-xs font-semibold text-[#1449B8] hover:text-[#0E3791] transition-colors cursor-pointer whitespace-nowrap"
               >
-                {allExpanded ? '收起早期经历' : '展开全部 3 段经历'}
+                {allExpanded
+                  ? '仅保留核心主段'
+                  : `展开全部 ${CAREER_TIMELINE.length} 段经历`}
               </button>
             </div>
 

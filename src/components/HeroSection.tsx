@@ -16,14 +16,14 @@ const HERO_EQUILIBRIUM_PILLARS = [
     index: '01',
     value: '3亿+',
     label: '线上线下整合事件实绩曝光',
-    note: 'A810 摄影联合 6000W+ PV · 艺博会展陈 & 快闪',
+    note: 'A810 摄影跨界 6,000万+ PV · 艺博会展陈 & 携程 320 家门店',
     offsetClass: 'sm:-translate-x-4',
   },
   {
     index: '02',
     value: '11款',
     label: 'S 级新品与全球双线上市',
-    note: '多款品类热卖榜第一 · 52 份核心策划案',
+    note: '单 SKU 最高预算 300万+ · 10+ 供应商 · 52 份核心案',
     offsetClass: 'sm:translate-x-4',
   },
   {
@@ -155,7 +155,7 @@ export function HeroSection() {
                   8 年+ 甲乙方实战 · 上海 / 北京 · 南昌大学 211
                 </p>
                 <p className="mt-2 text-sm sm:text-[15px] text-[#4A5568] leading-[1.78]">
-                  4A 明星与 To B 精密工业叙事底座 × 小米生态链 11 款 S 级产品全案操盘，兼具品牌事件统筹、IP 文创与 AI 活原型交付力。
+                  4A 明星与 To B 精密工业叙事底座 × 小米生态链 11 款 S 级产品全案操盘，兼具年度事件统筹、权益置换、IP 文创与 AI 活原型交付力。
                 </p>
               </div>
 

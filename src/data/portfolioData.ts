@@ -29,9 +29,9 @@ export interface ProofMetric {
 
 export const HERO_METRICS: ProofMetric[] = [
   {
-    value: '6,400万+',
-    label: '跨界影像事件累计 PV',
-    note: 'A810 摄影合作 6,000万+ / M800《云南色彩之旅》400万+（复盘口径）',
+    value: '6,000万+',
+    label: '跨界影像事件代表 PV',
+    note: 'A810 摄影跨界 6,000万+ PV · M800《云南色彩之旅》400万+ PV',
   },
   {
     value: '11款',
@@ -78,19 +78,19 @@ export const JD_DIMENSIONS: JdDimension[] = [
     tabLabel: '年度事件统筹',
     jdTitle: '年度脉冲式品牌事件与三端战略统筹',
     auroraCapability:
-      '独立输出 12 章节品牌战略总纲，构建「全年 4 大脉冲式大事件 + 17 场三级配资节点」双轨日历与 CIS 统一审校机制。',
+      '统筹年度品牌梳理与 12 章节品牌战略总纲，构建「4 大季度脉冲事件 + 17 场三级配资节点」日历与 CIS 统一审校闸口。',
     keyProofs: [
       {
         lead: '4 大季度旗舰事件',
-        detail: '统筹发布会、摄影季、粉丝季与冬季趣味出行全触点落地。',
+        detail: '统筹发布会、摄影季、粉丝季与冬季出行全触点落地，拉高全年品牌声量峰值。',
       },
       {
         lead: '17 场三级资源配资',
-        detail: '按重要/次要/日常分级铺排全年节点，对齐多业务线 PR 与自媒体矩阵。',
+        detail: '按重要/次要/日常分级铺排全年节点，协同多业务线 PR 与自媒体矩阵。',
       },
       {
-        lead: 'CIS 与十大品牌印记',
-        detail: '建立跨团队及代理方统一 Brief 与审校闸口，守住视觉与话术一致性。',
+        lead: '年度品牌梳理与 CIS 基准',
+        detail: '统一品牌定位、核心话语与传播口径，建立市场/设计/电商统一 Brief 与十大品牌印记审校基准。',
       },
     ],
     evidenceLinks: [
@@ -105,9 +105,9 @@ export const JD_DIMENSIONS: JdDimension[] = [
     id: 'cross-industry-ip',
     number: '02',
     tabLabel: '大事件与跨界',
-    jdTitle: '旗舰发布会、海外户外大牌与跨界 IP 事件',
+    jdTitle: '旗舰发布会、户外点位策略与跨界 IP 事件',
     auroraCapability:
-      '打通旗舰发布会、艺术/体育跨界与海外户外大牌/交通媒体全链路，把硬核硬件实力转化为高审美、高破圈的品牌大事件。',
+      '打通旗舰发布会、艺术/体育跨界与海内外户外点位全链路，把硬核硬件实力转化为高审美、高破圈的品牌大事件。',
     featureImage: {
       url: A810_LAUNCH_STAGE_URL,
       caption:
@@ -120,9 +120,9 @@ export const JD_DIMENSIONS: JdDimension[] = [
           '2023.05 行业首发索尼 STARVIS 2 IMX678 与自研 MCSS 色彩算法，以光学标定巨幕影棚实景打破参数堆砌，助推 618 预售登顶品类前列。',
       },
       {
-        lead: '70mai 海外户外广告牌与交通媒体',
+        lead: '户外点位策略 · 按人群动线选点',
         detail:
-          '围绕全球 100+ 国家出海版图，协同东南亚（马来西亚/泰国/越南）及欧洲重点市场核心干道户外大牌、城市主干道公交车身与车展展陈统一视觉落地。',
+          '上海候车亭 + 车牌广告不做全域铺量，按“谁会买车”反推动线：车管所 3 个分所、吴中路/沪南路/沪青平 4S 店集群、三大汽配城与旧机动车交易市场定向投放；海外延伸至东南亚/欧洲核心干道大牌、公交车身与车展展陈。',
       },
       {
         lead: 'A810 艺术跨界 · 6,000万+ PV',
@@ -182,12 +182,12 @@ export const JD_DIMENSIONS: JdDimension[] = [
     tabLabel: '视觉与高频触点',
     jdTitle: '大画幅审美、海外 OOH 与 To B/C 叙事',
     auroraCapability:
-      '4A 影视工业底座 + 1,000+ 商业视觉把关，覆盖 A810 影棚巨幕、海外户外大牌/交通媒体、明星大片与西门子/中联重科 To B 影片。',
+      '4A 影视工业底座 + 1,000+ 商业视觉把关，覆盖大屏「3 秒钩子」适配验收、明星大片与西门子/中联重科 To B 影片。',
     keyProofs: [
       {
-        lead: '海外户外大牌与高频出行触点',
+        lead: '「3 秒钩子 → 大屏」适配与验收标准',
         detail:
-          '协同 70mai 东南亚与欧洲等重点海外市场户外广告牌、越南主干道公交车身及车展大屏，沉淀 3 秒强记忆大画幅视觉把控力。',
+          '负责 A810 户外大屏多比例画面适配与上刊验收，协同上海候车亭/车牌及东南亚/欧洲干道大牌、公交车身统一大画幅视觉标准。',
       },
       {
         lead: '70mai 官网与 4K 平台首创',
@@ -216,7 +216,7 @@ export const JD_DIMENSIONS: JdDimension[] = [
     tabLabel: 'PM 统筹与风控',
     jdTitle: '高压并发下的主 PM 排期与供应商风控',
     auroraCapability:
-      '长期担任小米生态链 S 级新品主 PM，沉淀 W1–W8 跨团队排期、双 SKU 资产复用与供应商熔断替换预案。',
+      '主导 11 款小米生态链 S 级新品零延误上市，单 SKU 最高操盘预算 300万+，统筹 10+ 家创意/制作/媒体供应商与熔断替换预案。',
     keyProofs: [
       {
         lead: 'BW500 全球双线 · 熔断换商',
@@ -243,21 +243,21 @@ export const JD_DIMENSIONS: JdDimension[] = [
     id: 'review-and-ai',
     number: '06',
     tabLabel: '复盘闭环与 AI',
-    jdTitle: '量化复盘增长与 Vibe Coding 活原型',
+    jdTitle: '量化复盘、舆情监测与 Vibe Coding 活原型',
     auroraCapability:
-      '严格区分先行/滞后指标、拒绝虚荣归因；日常混用大模型与 Vibe Coding，天级独立交付策略交互原型。',
+      '打通「声量监测 × 效果复盘 × 转化实测」三层归因闭环，并日常混用大模型与 Vibe Coding 天级交付策略交互原型。',
     keyProofs: [
       {
         lead: 'A810 Pro 首月转化翻倍实测',
         detail: '六维复盘落地改版：京东转化 +269.85%、天猫转化 +115.63%（跳出率 -18.20%）。',
       },
       {
-        lead: '多模型全链路提效',
-        detail: '每日混用 Claude / Gemini / ChatGPT / Cursor，覆盖研报拆解与视觉预演。',
+        lead: '声量监测与效果投放闭环',
+        detail: '落地 Meltwater 在线媒体监测月度复盘；主导什么值得买 4–7 月投放结案（年度媒体采买 52.2 万）。',
       },
       {
         lead: 'Vibe Coding 可交互活原型',
-        detail: '把喂食器 2 盲区对比与 BW500 解危推演直接做成网页原型，加速跨团队对齐。',
+        detail: '日常混用 ChatGPT / Gemini / Codex，将喂食器 2 盲区对比与 BW500 解危推演天级落地为活原型。',
       },
     ],
     evidenceLinks: [
@@ -282,6 +282,13 @@ export interface CaseGalleryImage {
   fit?: 'cover' | 'contain';
 }
 
+export interface CaseFourPartStory {
+  background: string;
+  difficulty: string;
+  breakthrough: string;
+  result: string;
+}
+
 export interface CaseStudy {
   id: string;
   number: string;
@@ -290,11 +297,13 @@ export interface CaseStudy {
   featured?: boolean;
   title: string;
   subtitle: string;
+  sportsNote?: string;
   roleAndPeriod: string;
   jdTags: string[];
   heroMetric: string;
   heroMetricNote: string;
-  coverImage: string;
+  compactMetrics?: string[];
+  coverImage?: string;
   coverFit?: 'cover' | 'contain';
   videoPreview?: {
     title: string;
@@ -304,6 +313,7 @@ export interface CaseStudy {
     durationNote: string;
   };
   galleryImages: CaseGalleryImage[];
+  fourPartStory?: CaseFourPartStory;
   challenge: string;
   strategyAndActions: string[];
   pmAndRiskControl: string;
@@ -329,10 +339,10 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     title: '70mai A810 × 陈荣辉 ×《南疆行》& M800《云南色彩之旅》',
     subtitle: '把硬件参数做成大众爱转发的公路影像美学事件，并以六维复盘拉动迭代旗舰转化翻倍',
     roleAndPeriod: '联合宣发与 GTM 核心主策划 · 七十迈',
-    jdTags: ['A810 旗舰发布会', '6,400万+ PV 跨界事件', '海外 OOH 视觉协同', 'A810 Pro 转化 +269.85%'],
-    heroMetric: '6,400万+ PV · +269.85%',
+    jdTags: ['A810 旗舰发布会', '6,000万+ PV 跨界事件', '海外 OOH 视觉协同', 'A810 Pro 转化 +269.85%'],
+    heroMetric: '6,000万+ PV · +269.85%',
     heroMetricNote:
-      'A810 旗舰发布与摄影跨界 6,000万+ PV + M800 400万+ PV（复盘口径）；复盘落地 A810 Pro 首月京东转化 +269.85%、天猫 +115.63%',
+      'A810 摄影跨界 6,000万+ PV（另有 M800《云南色彩之旅》400万+ PV）；复盘落地 A810 Pro 首月京东转化 +269.85%、天猫 +115.63%',
     coverImage: CASE_01_COVER_URL,
     coverFit: 'cover',
     videoPreview: {
@@ -366,7 +376,7 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
       },
       {
         url: YUNNAN_4K_COVER_URL,
-        caption: 'M800 × 数字尾巴《云南色彩之旅》4K 实拍专题事件（复盘口径超 400 万 PV）',
+        caption: 'M800 × 数字尾巴《云南色彩之旅》4K 实拍专题事件（产出 400 万+ PV）',
         fit: 'cover',
       },
       {
@@ -385,7 +395,7 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     pmAndRiskControl:
       '从 0–100 统筹媒体共创、长途实测拍摄、摄影师访谈片监制与电商转化承接；在复盘体系中严格分离先行指标（样片有效播放/商详访问）与滞后指标（净销量/毛利/退货率），避免虚荣指标自嗨。',
     verifiedResults: [
-      'A810 联合宣发及摄影合作产出 6,000 万+ PV，M800 × 数字尾巴《云南色彩之旅》产出超 400 万 PV（据项目复盘口径）',
+      'A810 联合宣发及摄影合作产出 6,000 万+ PV，M800 × 数字尾巴《云南色彩之旅》产出 400 万+ PV',
       '复盘方法论直接落地 A810 Pro 详情页改版首月（对比 M800）：天猫转化率 2.76%（+115.63%）、跳出率 49.16%（-18.20%）；京东转化率 5.03%（+269.85%）',
       '固化“核心技术词 + 同场景无修实拍 + 透明边界承诺”可复用事件打法',
     ],
@@ -438,15 +448,15 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     challenge:
       '生态链企业向独立技术品牌演进过程中，消费端、行业渠道与生态端易产生认知割裂，且车载、储能与智能生活多业务线并进带来内容产能瓶颈与视觉风格失控风险。',
     strategyAndActions: [
-      '三端品牌定位与 CIS 治理：输出 12 章节战略总纲，清晰界定消费端个性、渠道端高端背书与生态端产研前置协同，建立 CIS 校验节点并沉淀视觉、文案、IP、终端“品牌十大印记”。',
-      '脉冲式大事件 + 矩阵长线运营：以四大季度旗舰品牌事件拉高全年声量峰值，按重要/次要/日常三级配资模型铺排 17 场电商主题节点，统筹抖音/小红书/微博/公众号分阵地内容。',
-      '风控与复盘制度化：将月度复盘、半年度品牌调研、渠道过渡期风险及高频内容产能预案写入总纲，保障策略不沦为空中楼阁。',
+      '年度品牌梳理与 CIS 治理：输出 12 章节战略总纲，统一品牌定位、核心话语与传播口径；界定消费端、渠道端与生态端三层定位，建立 CIS 校验节点并沉淀“品牌十大印记”。',
+      '脉冲式大事件 + 矩阵长线运营：以四大季度旗舰品牌事件拉高全年声量峰值，按重要/次要/日常三级配资模型铺排 17 场节点，并统筹什么值得买 4–7 月等垂媒投放与结案复盘（年度媒体采买 52.2 万）。',
+      '舆情监测与风控闭环：采购并落地 Meltwater 在线媒体监测平台建立声量/舆情月度复盘，同步将渠道过渡期风险与高频产能预案写入总纲，保障策略可跟踪、可归因。',
     ],
     pmAndRiskControl:
       '建立跨部门统一 Brief 模板与审校闸口，统筹全平台 BGC 内容准确性与品牌一致性，推动团队从“单点救火执行”升级为“体系化品牌资产运营”。',
     verifiedResults: [
-      '落地 12 章节完整年度品牌战略母本，成为多产品线并行发布的统一策略与审校基准',
-      '累计输出 52 份核心策划案、1,000+ 份视觉物料与 16+ 条品牌长短视频',
+      '落地年度品牌梳理与 12 章节战略母本，成为多产品线战役、代理 Brief 与物料审校统一基准',
+      '累计输出 52 份核心策划案、1,000+ 份视觉物料、16+ 条品牌影片，并跑通 Meltwater 月度声量监测与效果投放复盘机制',
     ],
     externalLinks: [
       {
@@ -582,10 +592,12 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     categoryLabel: 'To B 医疗重工 × 4A 国民明星 TVC × 4K 官网',
     title: '顺丰同城（苏炳添）、西门子/中联重科 To B 影片与 70mai 4K 官网',
     subtitle: '横跨精密医疗/重工 B2B 信赖叙事、15s 国民体育跨界与 4K 官网/103 张高精平面视觉',
+    sportsNote:
+      '赛事侧补充：70迈 × 上海半程马拉松，以医疗急救骑行队官方用车合作落地，完成赛事场景植入与传播联动。',
     roleAndPeriod: '4A 创意策划 & 品牌视觉主导 · 顺动国际 × 七十迈',
-    jdTags: ['苏炳添 15s 体育跨界', '西门子/中联重科 To B', '30+ 4A 比稿提案', '70mai 4K 官网重构'],
+    jdTags: ['苏炳添 15s 体育跨界', '上海半程马拉松合作', '西门子/中联重科 To B', '70mai 4K 官网重构'],
     heroMetric: '30+ 提案 · 17成片 · 103海报',
-    heroMetricNote: '兼具 B2B 专业技术可视化精度、大众破圈 15s 记忆钩子与 4K 官方体验中枢把控力',
+    heroMetricNote: '兼具 B2B 专业技术可视化精度、大众破圈 15s 记忆钩子、体育赛事联动与 4K 官方体验中枢把控力',
     coverImage: `${PORTFOLIO_ROOT}/projects/video-tvc/curated/sf-sprint-cover-1120.webp`,
     coverFit: 'cover',
     videoPreview: {
@@ -619,7 +631,7 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
     challenge:
       '无论是精密医疗超声仪器、重工机械与 4K 光学结构，还是 15 秒明星 TVC 与高流量大屏场景，都必须在极短注意力窗口内同时满足“专业决策者认可的技术精度”与“大众一眼记住的视觉高级感”。',
     strategyAndActions: [
-      '国民体育与影视明星高效借势：在顺丰同城（苏炳添 15s）、德业（海清）与联合利华力士《沉醉星河》中精准提炼代言人特质与强记忆视觉钩子。',
+      '国民体育与影视明星高效借势：在顺丰同城（苏炳添 15s）、德业（海清）与联合利华力士《沉醉星河》中精准提炼代言人特质与强记忆视觉钩子；赛事侧落地 70迈 × 上海半程马拉松医疗急救骑行队官方用车合作，完成赛事场景植入、现场物料与传播联动。',
       'To B 硬核科技可视化功底：在顺动 4A 与凡拓数创阶段操盘西门子超声仪器片、中联重科、中远海运与万科杭州汽车小镇，将精密成像原理与工业可靠性转化为精确分镜与三维 CG 脚本。',
       '官方数字中枢与平面视觉底线：0-to-1 主导 70mai 品牌官网信息架构重构并首创 4K 实拍影像平台，系统把控 103 张精选高质感海报与 M500《父女篇》、X200《特工篇》等多元影片形态。',
     ],
@@ -627,6 +639,7 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
       '兼具 4A 乙方比稿提案/跟组制片功底与甲方市场统筹视角，能精准输出创意 Brief、高效筛选并管理顶级外部 Agency/导演团队，严守预算、排期与成片审美底线。',
     verifiedResults: [
       '累计主导及参与 30+ To B 与消费品牌 4A 创意提案、17 支精选品牌成片与 103 张商业视觉海报',
+      '落地 70迈 × 上海半程马拉松医疗急救骑行队官方用车合作，补齐“体育赛事 + 产品场景”轻量跨界样本',
       '品牌官网与 4K 影像平台成为媒体引用、渠道洽谈与新品发布的长期权威中枢资产',
     ],
     externalLinks: [
@@ -643,6 +656,44 @@ export const FLAGSHIP_CASES: CaseStudy[] = [
         url: `${PORTFOLIO_ROOT}/projects/brand-website/`,
       },
     ],
+  },
+  {
+    id: 'ctrip-member-day',
+    number: '06',
+    category: 'events',
+    categoryLabel: '平台跨界 · 权益组合与置换',
+    title: '携程旅游会员日 · 首席合作品牌',
+    subtitle: '用 2 万元产品换回 320 家门店广告机与全端品牌权益',
+    roleAndPeriod: '品牌跨界与权益谈判 · 七十迈',
+    jdTags: ['携程超 A 级节点', '2 万元产品置换', '320 家门店广告机', '全端品牌权益'],
+    heroMetric: '320 家门店 · 2 万元置换',
+    heroMetricNote: '320 家 线下门店曝光 · 2 万元 产品置换 · ≥5 篇 自媒体矩阵',
+    compactMetrics: ['320 家 线下门店曝光', '2 万元 产品置换', '≥5 篇 自媒体矩阵'],
+    galleryImages: [],
+    fourPartStory: {
+      background:
+        '携程会员日是其超 A 级活动，也是唯一线上线下联动的节点，品牌方想上车需要现金采买。',
+      difficulty:
+        '预算只有产品，没有媒介费；而平台要的是“能一起传播”的品牌，不是单纯买广告的甲方。',
+      breakthrough:
+        '不谈买量，谈资源互换——用 2 万元产品置换「首席合作品牌」身份，换回 APP 冠名 2 天、双端 banner、活动页品牌专区、自媒体矩阵 ≥5 篇，以及北京 120 家 + 上海 200 家门店广告机。',
+      result:
+        '以零媒介现金投入拿到全域曝光位，跑通“产品换资源”的置换模型，可复用于后续平台级合作。',
+    },
+    challenge:
+      '携程会员日是其超 A 级活动，也是唯一线上线下联动的节点，品牌方想上车需要现金采买；而预算只有产品，没有媒介费。',
+    strategyAndActions: [
+      '资源互换谈判：不谈买量、谈联合传播，以 2 万元产品置换「首席合作品牌」身份。',
+      '线上全端权益打包：落地 APP 冠名 2 天、APP / PC 双端 banner、活动页品牌专区联合活动与自媒体矩阵 ≥5 篇。',
+      '线下高密度触点覆盖：同步拿下北京 120 家 + 上海 200 家共 320 家线下门店广告机曝光。',
+    ],
+    pmAndRiskControl:
+      '围绕平台侧联合传播诉求拆解权益清单与交付节奏，以零媒介现金投入守住高杠杆资源置换边界。',
+    verifiedResults: [
+      '以 2 万元产品（零媒介现金）换回全端品牌权益 + 320 家京沪线下门店广告机 + ≥5 篇自媒体矩阵',
+      '跑通可复用的“产品换资源”平台级合作模型，为后续跨界置换建立谈判定价基准',
+    ],
+    externalLinks: [],
   },
 ];
 
@@ -896,6 +947,28 @@ export const REVIEW_DIAGNOSIS_ROWS = [
   },
 ];
 
+export interface MediaMonitoringSystem {
+  kicker: string;
+  title: string;
+  summary: string;
+  metricsLabel: string;
+  metrics: string[];
+}
+
+export const MEDIA_MONITORING_SYSTEM: MediaMonitoringSystem = {
+  kicker: 'MEDIA MONITORING · MELTWATER',
+  title: '声量与舆情监测体系',
+  summary:
+    '采购并落地 Meltwater 国内在线媒体监测平台，把“发出去就结束”改成“可跟踪、可归因”——按月输出声量走势、正负向占比与重点媒体转载路径，作为战役复盘与下一轮 Brief 的输入。',
+  metricsLabel: '指标口径',
+  metrics: [
+    '声量（报道量/转载量）',
+    '情感倾向（正/中/负）',
+    '媒体层级（央媒/垂媒/自媒体）',
+    '搜索指数',
+  ],
+};
+
 export const AI_WORKFLOW_ITEMS = [
   {
     step: '01',
@@ -921,19 +994,19 @@ export const AI_WORKFLOW_ITEMS = [
 export const TRANSFER_BRIDGES = [
   {
     fromLabel: '已有实证',
-    fromTitle: 'A810 发布会巨幕 × 海外户外大牌/交通媒体 × 103 张海报',
+    fromTitle: '上海人群动线选点 × 携程 320 家门店置换 × 海外干道大牌',
     toLabel: '快速迁移至',
-    toTitle: '商旅枢纽大屏与全球高频户外触点',
+    toTitle: '商旅枢纽大屏与高频户外点位优化',
     rationale:
-      '兼具 70mai 东南亚/欧洲海外户外大牌与交通媒体落地经验及 15s TVC 节奏把控，擅长 3 秒建立强视觉钩子与大屏验收标准。',
+      '兼具按目标人群动线反推户外点位（车管所/4S店/汽配城）、低成本资源置换与海外大屏上刊验收实战，擅长 3 秒建立强视觉钩子并优化点位产出。',
   },
   {
     fromLabel: '已有实证',
-    fromTitle: '西门子/中联重科 To B 影片 × 重度 AI 实践',
+    fromTitle: 'To B 医疗重工叙事 × Meltwater 监测 × 云与 AI 事件拆解',
     toLabel: '快速迁移至',
     toTitle: '云计算与生成式 AI 品牌事件及三端转译',
     rationale:
-      '兼具工业/医疗 B2B 信赖表达与大众情感破圈力，叠加一线 AI 工具体感，可快速转译复杂云与 AI 技术价值。',
+      '兼具工业/医疗 B2B 信赖表达与大众情感破圈力，叠加 Meltwater 声量闭环与一线 AI 工具体感，可快速转译复杂云与 AI 技术价值。',
   },
 ];
 
@@ -1019,7 +1092,7 @@ export const CLOUD_AI_JUDGMENTS: CloudAiPlaybookJudgment[] = [
     industryPain: '沉迷跑分、降价与术语堆砌，圈外看不懂、圈内记不住。',
     myPlaybook:
       '只押注 1 个真实业务或社会切口，配 15s 强钩子主视觉片 + 枢纽大屏极简大字报 + 60s 可录屏 Live Demo。',
-    provenAnchor: '复用：A810 发布会实拍破壁 · M800 云南 400W+ 内容 · 顺丰 15s 钩子',
+    provenAnchor: '复用：A810 发布会实拍破壁 · M800 云南 400万+ 内容 · 顺丰 15s 钩子',
   },
   {
     index: '02',
@@ -1037,7 +1110,7 @@ export const CLOUD_AI_JUDGMENTS: CloudAiPlaybookJudgment[] = [
     industryPain: '单场大会烧完预算即冷场，周边成耗材，线索沉淀难复盘。',
     myPlaybook:
       '升级为「年度双峰 + 季度沙龙」脉冲节奏，用高工艺 IP 周边进驻办公桌面，以先导互动 × 滞后转化闭环复盘。',
-    provenAnchor: '复用：70mai 年度 4 大脉冲 · MaiX 周边品控 · A810 Pro 转化复盘',
+    provenAnchor: '复用：70mai 4 大脉冲 · Meltwater 监测 · 携程资源置换 · A810 Pro 复盘',
   },
 ];
 
@@ -1064,6 +1137,7 @@ export const GROWTH_STAGES = [
   { period: '2018 — 2019', stage: '凡拓数创 · 视听与三维叙事基石' },
   { period: '2019 — 2020', stage: '顺动国际 4A · 明星跨界与 To B 提案' },
   { period: '2020 — 2026', stage: '七十迈（小米生态链）· 5.5 年全案主理' },
+  { period: '2026.06 — 至今', stage: '独立品牌顾问 · AI 原生营销实践' },
 ];
 
 export const EDUCATION_HONOR = {
@@ -1077,31 +1151,53 @@ export const EDUCATION_HONOR = {
 
 export const CAREER_TIMELINE: ExperienceItem[] = [
   {
+    id: 'independent-advisor',
+    period: '2026.06 — 至今',
+    duration: '持续实践',
+    company: '独立品牌顾问（AI 原生营销实践）',
+    tag: '独立策略与原型',
+    role: '品牌事件策略 · 视觉预演',
+    kpiBadge: '云与 AI 四大标杆拆解 · AI 交互原型天级交付',
+    summary:
+      '独立开展品牌事件策略拆解、视觉预演与站点重构，跑通 AI 原生工作流在策略—创意—提案全链路的提效闭环。',
+    highlightTiles: [
+      {
+        title: '云与 AI 标杆事件拆解',
+        detail: '深度对比火山引擎 FORCE、阿里云栖、AWS re:Invent 与 OpenAI DevDay 事件结构，提炼可落地品牌事件打法。',
+      },
+      {
+        title: 'AI 原生策略与活原型交付',
+        detail: '混用 ChatGPT / Gemini / Codex 天级交付可交互网页原型，缩短策略评审与跨团队对齐周期。',
+      },
+    ],
+    brands: ['独立品牌策略研究', 'AI 原生营销工作流'],
+  },
+  {
     id: '70mai',
     period: '2020.11 — 2026.05',
     duration: '5.5 年',
     company: '七十迈数字科技有限公司（小米生态链）',
     tag: '消费科技甲方',
     role: '市场策划主管',
-    kpiBadge: '11 款 S 级新品 · 3亿+ 整合曝光 · 52 份核心案',
+    kpiBadge: '11 款 S 级新品 · 单 SKU 预算 300万+ · 10+ 供应商',
     summary:
-      '统筹小米、米家及 70mai 年度整合战略、跨界影像事件、企业 IP、4K 官网及 11 款 S 级新品全链路上市。',
+      '统筹小米、米家及 70mai 年度整合战略、跨界影像事件、企业 IP、4K 官网、效果复盘与 11 款 S 级新品全链路上市。',
     highlightTiles: [
       {
-        title: '跨界影像事件破圈',
-        detail: '主导 A810 × 陈荣辉《南疆行》（6,000万+ PV）、M800《云南色彩之旅》（400万+ PV），对接国家地理与艺博会。',
+        title: '跨界影像 · 权益置换 · 体育赛事',
+        detail: '主导 A810 × 陈荣辉《南疆行》（6,000万+ PV）、M800《云南色彩之旅》（400万+ PV）、携程 2 万换 320 家门店及上海半马合作。',
       },
       {
-        title: '年度战略与 CIS 体系',
-        detail: '输出 12 章节战略总纲，落地全年 4 大脉冲式大事件、17 场三级配资节点与品牌十大印记。',
+        title: '年度品牌梳理与 CIS 体系',
+        detail: '统一品牌定位、话语与口径，输出 12 章节总纲，落地 4 大脉冲事件、17 场节点与上海/海外户外点位策略。',
       },
       {
-        title: 'S 级全球双线 PM 风控',
-        detail: 'BW500 熔断换商按期全球同步；门铃 4/4 Pro 以 1.3× 预算提前 1 个月双发，多款登顶品类第一。',
+        title: 'S 级全球双线 PM 与供应商风控',
+        detail: '单 SKU 最高操盘预算 300万+，统筹 10+ 供应商；BW500 熔断换商按期同步，门铃 4/4 Pro 1.3× 预算抢跑双发。',
       },
       {
-        title: '复盘增长 · IP · 4K 官网',
-        detail: 'A810 Pro 首月京东转化 +269.85%、天猫 +115.63%；0–1 孵化 MaiX IP 并主导 70mai 4K 官网重构。',
+        title: '量化复盘 · 舆情监测 · IP 与 4K 官网',
+        detail: '落地 Meltwater 舆情监测与什么值得买 4–7 月投放复盘（年度采买 52.2 万）；A810 Pro 京东转化 +269.85%；0–1 孵化 MaiX IP 与 4K 官网。',
       },
     ],
     brands: ['70mai 七十迈', '小米 Xiaomi', '米家 MIJIA'],

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import {
+  MEDIA_MONITORING_SYSTEM,
   REVIEW_DIAGNOSIS_ROWS,
   THREE_AUDIENCE_TRANSLATIONS,
   TRANSFER_BRIDGES,
@@ -72,74 +73,137 @@ export function MethodologyAndAiSection() {
             </div>
           </div>
 
-          {/* Tab 1: Review-Driven Growth Proof Table */}
+          {/* Tab 1: Review-Driven Growth Proof Table + Meltwater Monitoring Card */}
           {activeMethodTab === 'review' && (
-            <div
-              role="tabpanel"
-              className="mt-7 bg-white border border-[#E6EDF6] rounded-[26px] overflow-hidden shadow-[0_16px_44px_-28px_rgba(20,56,128,0.10)]"
-            >
-              <div className="p-6 sm:p-8 border-b border-[#E6EDF6] bg-gradient-to-r from-[#F5F9FF] via-white to-[#F7FAFF] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                <div className="max-w-2xl">
-                  <p className="font-mono text-xs font-semibold text-[#D4830A] uppercase">
-                    能演示 vs 能承诺 · 边界复盘实录
-                  </p>
-                  <h3 className="mt-1.5 text-lg sm:text-xl font-bold text-[#12151C]">
-                    从 A810 六维诊断，到 A810 Pro 首月转化翻倍
-                  </h3>
+            <div role="tabpanel" className="mt-7 space-y-5">
+              <div className="bg-white border border-[#E6EDF6] rounded-[26px] overflow-hidden shadow-[0_16px_44px_-28px_rgba(20,56,128,0.10)]">
+                <div className="p-6 sm:p-8 border-b border-[#E6EDF6] bg-gradient-to-r from-[#F5F9FF] via-white to-[#F7FAFF] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                  <div className="max-w-2xl">
+                    <p className="font-mono text-xs font-semibold text-[#D4830A] uppercase">
+                      能演示 vs 能承诺 · 边界复盘实录
+                    </p>
+                    <h3 className="mt-1.5 text-lg sm:text-xl font-bold text-[#12151C]">
+                      从 A810 六维诊断，到 A810 Pro 首月转化翻倍
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap items-baseline gap-6 shrink-0">
+                    <div>
+                      <p className="font-mono text-xl sm:text-2xl font-bold text-[#1449B8] tabular-nums">
+                        +115.63%
+                      </p>
+                      <p className="text-[11px] text-[#7D889B]">
+                        天猫转化 2.76% · 跳出率 -18.20%
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-mono text-xl sm:text-2xl font-bold text-[#1449B8] tabular-nums">
+                        +269.85%
+                      </p>
+                      <p className="text-[11px] text-[#7D889B]">
+                        京东转化 5.03%（对比 M800 首月）
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-baseline gap-6 shrink-0">
-                  <div>
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-[#1449B8] tabular-nums">
-                      +115.63%
-                    </p>
-                    <p className="text-[11px] text-[#7D889B]">
-                      天猫转化 2.76% · 跳出率 -18.20%
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-[#1449B8] tabular-nums">
-                      +269.85%
-                    </p>
-                    <p className="text-[11px] text-[#7D889B]">
-                      京东转化 5.03%（对比 M800 首月）
-                    </p>
-                  </div>
+
+                {/* Desktop 4-Column Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#E6EDF6] bg-[#F7FAFF] text-xs font-semibold text-[#525D70]">
+                        <th className="py-3.5 px-6 whitespace-nowrap">复盘卡点</th>
+                        <th className="py-3.5 px-6">原宣传口径</th>
+                        <th className="py-3.5 px-6">诊断发现的断层</th>
+                        <th className="py-3.5 px-6">落地迭代动作</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E6EDF6] text-sm">
+                      {REVIEW_DIAGNOSIS_ROWS.map((row) => (
+                        <tr
+                          key={row.issue}
+                          className="align-top hover:bg-[#FAFBFD] transition-colors"
+                        >
+                          <td className="py-4 px-6 font-semibold text-[#12151C] whitespace-nowrap">
+                            {row.issue}
+                          </td>
+                          <td className="py-4 px-6 text-[#525D70]">
+                            {row.demoState}
+                          </td>
+                          <td className="py-4 px-6 text-[#525D70]">
+                            {row.gapFound}
+                          </td>
+                          <td className="py-4 px-6 text-[#12151C] font-medium">
+                            {row.actionTaken}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Mobile Stacked Cards (<768px, zero horizontal truncation) */}
+                <div className="md:hidden divide-y divide-[#E6EDF6]">
+                  {REVIEW_DIAGNOSIS_ROWS.map((row, idx) => (
+                    <article key={row.issue} className="p-5 space-y-2.5">
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-mono text-xs font-semibold text-[#D4830A] tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        <h4 className="text-sm font-bold text-[#12151C]">
+                          {row.issue}
+                        </h4>
+                      </div>
+                      <div className="space-y-1.5 text-xs leading-relaxed text-[#525D70]">
+                        <p>
+                          <span className="font-semibold text-[#12151C]">
+                            原宣传口径：
+                          </span>
+                          {row.demoState}
+                        </p>
+                        <p>
+                          <span className="font-semibold text-[#D4830A]">
+                            诊断断层：
+                          </span>
+                          {row.gapFound}
+                        </p>
+                        <p className="text-[#12151C] font-medium">
+                          <span className="font-semibold text-[#1449B8]">
+                            迭代动作：
+                          </span>
+                          {row.actionTaken}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-[#E6EDF6] bg-[#F7FAFF] text-xs font-semibold text-[#525D70]">
-                      <th className="py-3.5 px-6 whitespace-nowrap">复盘卡点</th>
-                      <th className="py-3.5 px-6">原宣传口径</th>
-                      <th className="py-3.5 px-6">诊断发现的断层</th>
-                      <th className="py-3.5 px-6">落地迭代动作</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E6EDF6] text-sm">
-                    {REVIEW_DIAGNOSIS_ROWS.map((row) => (
-                      <tr
-                        key={row.issue}
-                        className="align-top hover:bg-[#FAFBFD] transition-colors"
-                      >
-                        <td className="py-4 px-6 font-semibold text-[#12151C] whitespace-nowrap">
-                          {row.issue}
-                        </td>
-                        <td className="py-4 px-6 text-[#525D70]">
-                          {row.demoState}
-                        </td>
-                        <td className="py-4 px-6 text-[#525D70]">
-                          {row.gapFound}
-                        </td>
-                        <td className="py-4 px-6 text-[#12151C] font-medium">
-                          {row.actionTaken}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              {/* Horizontal 3-Column Meltwater Media Monitoring Card */}
+              <article className="bg-gradient-to-br from-[#F7FAFF] to-white border border-[#E6EDF6] rounded-[24px] p-5 sm:p-6 shadow-[0_12px_32px_-24px_rgba(20,56,128,0.10)]">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                  <div className="lg:pr-5 lg:border-r lg:border-[#E6EDF6]">
+                    <p className="font-mono text-[11px] font-semibold text-[#D4830A] uppercase tracking-wider">
+                      {MEDIA_MONITORING_SYSTEM.kicker}
+                    </p>
+                    <h4 className="mt-1.5 text-base sm:text-lg font-bold text-[#12151C] leading-snug">
+                      {MEDIA_MONITORING_SYSTEM.title}
+                    </h4>
+                  </div>
+
+                  <p className="text-xs sm:text-[13px] text-[#525D70] leading-[1.75]">
+                    {MEDIA_MONITORING_SYSTEM.summary}
+                  </p>
+
+                  <div className="lg:pl-5 lg:border-l lg:border-[#E6EDF6]">
+                    <p className="font-mono text-[11px] font-semibold text-[#1449B8] uppercase">
+                      {MEDIA_MONITORING_SYSTEM.metricsLabel}
+                    </p>
+                    <p className="mt-1.5 text-xs sm:text-[13px] font-medium text-[#12151C] leading-[1.75]">
+                      {MEDIA_MONITORING_SYSTEM.metrics.join(' · ')}
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
           )}
 

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import {
   MEDIA_MONITORING_SYSTEM,
@@ -74,6 +75,12 @@ export function MethodologyAndAiSection() {
           </div>
 
           {/* Tab 1: Review-Driven Growth Proof Table + Meltwater Monitoring Card */}
+          <motion.div
+            key={activeMethodTab}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
           {activeMethodTab === 'review' && (
             <div role="tabpanel" className="mt-7 space-y-5">
               <div className="bg-white border border-[#E6EDF6] rounded-[26px] overflow-hidden shadow-[0_16px_44px_-28px_rgba(20,56,128,0.10)]">
@@ -335,6 +342,7 @@ export function MethodologyAndAiSection() {
               ))}
             </div>
           )}
+          </motion.div>
         </div>
       </div>
     </section>

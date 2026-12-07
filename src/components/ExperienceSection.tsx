@@ -1,4 +1,5 @@
 import { ChevronDown, GraduationCap } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import {
   CAREER_TIMELINE,
@@ -162,34 +163,45 @@ export function ExperienceSection() {
                     </span>
                   </button>
 
-                  {/* Collapsible Detail Body */}
-                  {isOpen && (
-                    <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-4 border-t border-[#EDF2F9] space-y-4">
-                      <p className="text-sm text-[#525D70] leading-[1.75]">
-                        {exp.summary}
-                      </p>
+                  {/* Smooth Collapsible Detail Body */}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key={`${exp.id}-body`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-4 border-t border-[#EDF2F9] space-y-4">
+                          <p className="text-sm text-[#525D70] leading-[1.75]">
+                            {exp.summary}
+                          </p>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {exp.highlightTiles.map((tile) => (
-                          <div
-                            key={tile.title}
-                            className="rounded-2xl border border-[#E6EDF6] bg-[#F7FAFF] p-4"
-                          >
-                            <h4 className="text-sm font-bold text-[#12151C]">
-                              {tile.title}
-                            </h4>
-                            <p className="mt-1 text-xs sm:text-[13px] text-[#525D70] leading-relaxed">
-                              {tile.detail}
-                            </p>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {exp.highlightTiles.map((tile) => (
+                              <div
+                                key={tile.title}
+                                className="rounded-2xl border border-[#E6EDF6] bg-[#F7FAFF] p-4"
+                              >
+                                <h4 className="text-sm font-bold text-[#12151C]">
+                                  {tile.title}
+                                </h4>
+                                <p className="mt-1 text-xs sm:text-[13px] text-[#525D70] leading-relaxed">
+                                  {tile.detail}
+                                </p>
+                              </div>
+                            ))}
                           </div>
-                        ))}
-                      </div>
 
-                      <div className="pt-2.5 border-t border-[#EDF2F9] text-xs text-[#7D889B]">
-                        服务品牌：{exp.brands.join(' · ')}
-                      </div>
-                    </div>
-                  )}
+                          <div className="pt-2.5 border-t border-[#EDF2F9] text-xs text-[#7D889B]">
+                            服务品牌：{exp.brands.join(' · ')}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </article>
               );
             })}

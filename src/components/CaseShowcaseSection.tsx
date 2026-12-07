@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import {
   CASE_CATEGORIES,
@@ -68,7 +69,13 @@ export function CaseShowcaseSection({
         </div>
 
         {/* Clean Monograph Showcase Grid */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+        <motion.div
+          key={activeCategory}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7"
+        >
           {filteredCases.map((item) => {
             const isHeroWide = activeCategory === 'all' && item.featured;
             const isCompactTextCard = !item.coverImage;
@@ -83,7 +90,7 @@ export function CaseShowcaseSection({
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     <div
                       onClick={() => onSelectCase(item)}
-                      className="lg:col-span-7 cursor-pointer overflow-hidden"
+                      className="lg:col-span-7 relative cursor-pointer overflow-hidden"
                     >
                       <ResilientImage
                         src={item.coverImage}
@@ -94,6 +101,13 @@ export function CaseShowcaseSection({
                         aspectClass="aspect-[16/10] lg:h-full lg:aspect-auto"
                         className="group-hover:scale-[1.018] transition-transform duration-500"
                       />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-semibold text-[#12151C] shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200"
+                      >
+                        点击展开完整复盘
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1449B8]" />
+                      </span>
                     </div>
 
                     <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
@@ -283,10 +297,10 @@ export function CaseShowcaseSection({
                   <button
                     type="button"
                     onClick={() => onSelectCase(item)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
+                    className="group/cta inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
                   >
                     阅读策略与 PM 细节
-                    <ArrowRight className="w-4 h-4 text-[#1449B8]" />
+                    <ArrowRight className="w-4 h-4 text-[#1449B8] transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                   </button>
                   {primaryExternalLink && (
                     <a
@@ -303,7 +317,7 @@ export function CaseShowcaseSection({
               </article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

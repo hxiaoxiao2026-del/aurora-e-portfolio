@@ -79,7 +79,12 @@ export function ContactFooter() {
                   <button
                     type="button"
                     onClick={() => handleCopy(CANDIDATE_PROFILE.phone, 'phone')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[#E3ECF7] bg-[#F7FAFF] hover:border-[#1449B8] text-[#12151C] transition-colors cursor-pointer shrink-0"
+                    aria-live="polite"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-all active:scale-95 cursor-pointer shrink-0 ${
+                      copiedField === 'phone'
+                        ? 'border-[#1449B8] bg-[#EEF4FD] text-[#1449B8]'
+                        : 'border-[#E3ECF7] bg-[#F7FAFF] hover:border-[#1449B8] text-[#12151C]'
+                    }`}
                   >
                     {copiedField === 'phone' ? (
                       <>
@@ -112,7 +117,12 @@ export function ContactFooter() {
                   <button
                     type="button"
                     onClick={() => handleCopy(CANDIDATE_PROFILE.email, 'email')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[#E3ECF7] bg-[#F7FAFF] hover:border-[#1449B8] text-[#12151C] transition-colors cursor-pointer shrink-0"
+                    aria-live="polite"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-all active:scale-95 cursor-pointer shrink-0 ${
+                      copiedField === 'email'
+                        ? 'border-[#1449B8] bg-[#EEF4FD] text-[#1449B8]'
+                        : 'border-[#E3ECF7] bg-[#F7FAFF] hover:border-[#1449B8] text-[#12151C]'
+                    }`}
                   >
                     {copiedField === 'email' ? (
                       <>
@@ -219,7 +229,7 @@ export function ContactFooter() {
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="submit"
-                    className="group tactile-capsule inline-flex items-center gap-3 pl-1.5 pr-6 py-1.5 rounded-full border border-[#E3ECF7] text-sm font-semibold text-[#12151C] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                    className="group tactile-capsule inline-flex items-center gap-3 pl-1.5 pr-6 py-1.5 rounded-full border border-[#E3ECF7] text-sm font-semibold text-[#12151C] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
                   >
                     <span className="tactile-orb w-8 h-8 rounded-full flex items-center justify-center text-white">
                       <Mail className="w-3.5 h-3.5" />

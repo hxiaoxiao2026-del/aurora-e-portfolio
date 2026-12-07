@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { JD_DIMENSIONS } from '../data/portfolioData';
 
@@ -69,8 +70,12 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
         </div>
 
         {/* Streamlined Detail Panel */}
-        <div
+        <motion.div
+          key={activeDimension.id}
           role="tabpanel"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="mt-5 bg-white border border-[#E6EDF6] rounded-[26px] p-6 sm:p-8 lg:p-10 shadow-[0_18px_48px_-28px_rgba(20,56,128,0.12)]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
@@ -162,7 +167,7 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

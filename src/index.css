@@ -18,9 +18,22 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-padding-top: 88px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     background-color: #FFFFFF;
     color: #12151C;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #DCE8FE;
+    color: #12151C;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1449B8;
+    outline-offset: 2px;
   }
 
   h1, h2, h3, h4 {

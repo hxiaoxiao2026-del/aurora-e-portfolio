@@ -1,4 +1,12 @@
-import { ArrowUpRight, Maximize2, Play, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Play,
+  X,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import {
   CURATED_POSTERS,
@@ -26,6 +34,17 @@ export function VisualCraftSection() {
     SCREENING_FILMS.find((f) => f.id === activeFilmId) ?? SCREENING_FILMS[0];
   const isBilibiliActive = Boolean(activeFilm.bilibiliEmbedUrl && !useBackupMp4);
 
+  const lightboxIndex = lightboxPoster
+    ? CURATED_POSTERS.findIndex((p) => p.id === lightboxPoster.id)
+    : -1;
+
+  const stepLightbox = (delta: number) => {
+    if (lightboxIndex < 0) return;
+    const nextIdx =
+      (lightboxIndex + delta + CURATED_POSTERS.length) % CURATED_POSTERS.length;
+    setLightboxPoster(CURATED_POSTERS[nextIdx]);
+  };
+
   const handleSelectFilm = (filmId: string) => {
     setActiveFilmId(filmId);
     setIsPlaying(false);
@@ -45,10 +64,31 @@ export function VisualCraftSection() {
   useEffect(() => {
     if (!lightboxPoster) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxPoster(null);
+      if (e.key === 'Escape') {
+        setLightboxPoster(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxPoster((curr) => {
+          if (!curr) return null;
+          const idx = CURATED_POSTERS.findIndex((p) => p.id === curr.id);
+          return CURATED_POSTERS[(idx + 1) % CURATED_POSTERS.length];
+        });
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxPoster((curr) => {
+          if (!curr) return null;
+          const idx = CURATED_POSTERS.findIndex((p) => p.id === curr.id);
+          return CURATED_POSTERS[
+            (idx - 1 + CURATED_POSTERS.length) % CURATED_POSTERS.length
+          ];
+        });
+      }
     };
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxPoster]);
 
   const handleFullscreen = () => {
@@ -393,51 +433,85 @@ export function VisualCraftSection() {
         )}
       </div>
 
-      {/* Poster Fullscreen Lightbox */}
-      {lightboxPoster && (
-        <div
-          className="fixed inset-0 z-50 bg-[#12151C]/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxPoster.title}
-          onClick={() => setLightboxPoster(null)}
-        >
-          <div
-            className="relative max-w-5xl w-full bg-[#12151C] rounded-[24px] overflow-hidden border border-white/15"
-            onClick={(e) => e.stopPropagation()}
+      {/* Poster Fullscreen Gallery Lightbox */}
+      <AnimatePresence>
+        {lightboxPoster && (
+          <motion.div
+            key="poster-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-[#12151C]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxPoster.title}
+            onClick={() => setLightboxPoster(null)}
           >
-            <div className="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-4 text-white">
-              <div className="min-w-0">
-                <p className="font-mono text-xs text-[#F0A52B] truncate">
-                  {lightboxPoster.series}
-                </p>
-                <p className="text-sm font-semibold truncate">
-                  {lightboxPoster.title}
-                </p>
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.975 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="relative max-w-5xl w-full bg-[#12151C] rounded-[24px] overflow-hidden border border-white/15 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-4 text-white">
+                <div className="min-w-0">
+                  <p className="font-mono text-xs text-[#F0A52B] truncate tabular-nums">
+                    0{lightboxIndex + 1} / 0{CURATED_POSTERS.length} ·{' '}
+                    {lightboxPoster.series}
+                  </p>
+                  <p className="text-sm font-semibold truncate">
+                    {lightboxPoster.title}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => stepLightbox(-1)}
+                    aria-label="上一张海报"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-white/70 hover:bg-white/10 flex items-center justify-center text-white transition-all active:scale-95 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepLightbox(1)}
+                    aria-label="下一张海报"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-white/70 hover:bg-white/10 flex items-center justify-center text-white transition-all active:scale-95 cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPoster(null)}
+                    aria-label="关闭大图预览"
+                    className="ml-1 w-8 h-8 rounded-full border border-white/20 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all active:scale-95 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxPoster(null)}
-                aria-label="关闭大图预览"
-                className="w-8 h-8 rounded-full border border-white/20 hover:border-white flex items-center justify-center text-white cursor-pointer shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
-              <img
-                src={lightboxPoster.imageUrl}
-                alt={lightboxPoster.title}
-                referrerPolicy="no-referrer"
-                className="max-h-[75vh] w-auto object-contain"
-              />
-            </div>
-            <div className="px-6 py-3.5 text-xs text-white/70 border-t border-white/12">
-              {lightboxPoster.note}
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="relative bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+                <img
+                  key={lightboxPoster.id}
+                  src={lightboxPoster.imageUrl}
+                  alt={lightboxPoster.title}
+                  referrerPolicy="no-referrer"
+                  className="max-h-[75vh] w-auto object-contain"
+                />
+              </div>
+              <div className="px-6 py-3.5 text-xs text-white/70 border-t border-white/12 flex flex-wrap items-center justify-between gap-2">
+                <span>{lightboxPoster.note}</span>
+                <span className="font-mono text-[11px] text-white/45">
+                  支持 ← / → 方向键连续审阅 · ESC 关闭
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

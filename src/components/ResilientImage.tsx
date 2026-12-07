@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface ResilientImageProps {
   src: string;
@@ -25,11 +25,22 @@ export function ResilientImage({
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setHasError(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   if (hasError) {
     return (
       <div
-        className={`relative overflow-hidden bg-[#10151F] text-white flex flex-col justify-end p-6 ${aspectClass} ${className}`}
+        className={`relative overflow-hidden bg-[#12151C] text-white flex flex-col justify-end p-6 ${aspectClass} ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -37,7 +48,7 @@ export function ResilientImage({
           className="absolute inset-0 opacity-25 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 80% 20%, #1664FF 0%, transparent 55%)',
+              'radial-gradient(circle at 80% 20%, #1449B8 0%, transparent 55%)',
           }}
         />
         <div className="relative z-10 max-w-md">
@@ -57,7 +68,7 @@ export function ResilientImage({
     );
   }
 
-  const containerBg = fit === 'contain' ? 'bg-[#F4F6FA]' : 'bg-[#EAECEF]';
+  const containerBg = fit === 'contain' ? 'bg-[#F4F7FC]' : 'bg-[#EEF2F7]';
 
   return (
     <div
@@ -65,22 +76,23 @@ export function ResilientImage({
     >
       {!loaded && (
         <div
-          className="absolute inset-0 bg-[#EAECEF] animate-pulse"
+          className="absolute inset-0 bg-gradient-to-br from-[#EDF2FA] via-[#F5F8FD] to-[#E9F0FA] animate-pulse"
           aria-hidden="true"
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
         onLoad={() => setLoaded(true)}
         onError={() => setHasError(true)}
-        className={`w-full h-full transition-all duration-500 ${
+        className={`w-full h-full transition-all duration-500 ease-out ${
           fit === 'contain'
             ? 'object-contain p-2 sm:p-3'
             : `object-cover ${objectPositionClass}`
-        } ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]'}`}
+        } ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.012]'}`}
       />
     </div>
   );

@@ -1,4 +1,5 @@
 import { Compass, Layers } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import {
   CLOUD_AI_BENCHMARKS,
@@ -72,7 +73,13 @@ export function CloudAiEventTeardownSection() {
         </div>
 
         {/* Part 1: Streamlined 4-Column Benchmark Matrix / Deep-Dive */}
-        <div className="mt-6">
+        <motion.div
+          key={viewMode}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6"
+        >
           {viewMode === 'matrix' ? (
             <div className="bg-white border border-[#E6EDF6] rounded-[24px] shadow-[0_16px_42px_-28px_rgba(20,56,128,0.11)] overflow-hidden">
               {/* Desktop Compact 4-Column Table */}
@@ -216,7 +223,13 @@ export function CloudAiEventTeardownSection() {
                 })}
               </div>
 
-              <div className="bg-white border border-[#E6EDF6] rounded-[24px] p-5 sm:p-7 shadow-[0_16px_42px_-28px_rgba(20,56,128,0.11)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <motion.div
+                key={activeEvent.id}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-white border border-[#E6EDF6] rounded-[24px] p-5 sm:p-7 shadow-[0_16px_42px_-28px_rgba(20,56,128,0.11)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              >
                 <div className="lg:col-span-5 space-y-3.5">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#D4830A] tabular-nums">
@@ -266,10 +279,10 @@ export function CloudAiEventTeardownSection() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* Part 2: 3 Concise "My Playbook" Judgments */}
         <div className="mt-8 sm:mt-10">

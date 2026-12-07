@@ -1,0 +1,230 @@
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import {
+  CASE_CATEGORIES,
+  CaseCategory,
+  CaseStudy,
+  FLAGSHIP_CASES,
+} from '../data/portfolioData';
+import { ResilientImage } from './ResilientImage';
+
+interface CaseShowcaseSectionProps {
+  onSelectCase: (caseStudy: CaseStudy) => void;
+}
+
+export function CaseShowcaseSection({
+  onSelectCase,
+}: CaseShowcaseSectionProps) {
+  const [activeCategory, setActiveCategory] = useState<CaseCategory>('all');
+
+  const filteredCases =
+    activeCategory === 'all'
+      ? FLAGSHIP_CASES
+      : FLAGSHIP_CASES.filter((item) => item.category === activeCategory);
+
+  return (
+    <section id="cases" className="py-16 sm:py-22 bg-white">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Section Header + Segmented Filter */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#1449B8] uppercase">
+              02 · Flagship Campaigns
+            </p>
+            <h2 className="mt-2.5 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
+              核心品牌事件与{' '}
+              <span className="text-[#D4830A]">S 级项目实证</span>
+            </h2>
+            <p className="mt-2.5 text-sm text-[#525D70]">
+              外层速览核心战果，点击任意卡片展开完整策略、PM 风控与成片实证。
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="筛选项目类型"
+            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#F3F7FD] border border-[#E6EDF6]"
+          >
+            {CASE_CATEGORIES.map((cat) => {
+              const active = cat.id === activeCategory;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#12151C] text-white shadow-[0_6px_16px_-6px_rgba(18,21,28,0.35)]'
+                      : 'text-[#525D70] hover:text-[#12151C] hover:bg-white/70'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Clean Monograph Showcase Grid */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+          {filteredCases.map((item) => {
+            const isHeroWide = activeCategory === 'all' && item.featured;
+
+            if (isHeroWide) {
+              return (
+                <article
+                  key={item.id}
+                  className="lg:col-span-2 group bg-gradient-to-br from-[#F4F8FE] via-white to-[#F7FAFF] border border-[#E6EDF6] hover:border-[#C8D8EE] rounded-[28px] overflow-hidden transition-all duration-300 hover:shadow-[0_24px_56px_-28px_rgba(20,56,128,0.16)]"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                    <div
+                      onClick={() => onSelectCase(item)}
+                      className="lg:col-span-7 cursor-pointer overflow-hidden"
+                    >
+                      <ResilientImage
+                        src={item.coverImage}
+                        alt={item.title}
+                        fallbackTitle={item.title}
+                        fallbackSubtitle={item.subtitle}
+                        fit={item.coverFit ?? 'cover'}
+                        aspectClass="aspect-[16/10] lg:h-full lg:aspect-auto"
+                        className="group-hover:scale-[1.018] transition-transform duration-500"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
+                      <div>
+                        <p className="font-mono text-xs font-medium text-[#7D889B]">
+                          <span className="text-[#D4830A] font-semibold">
+                            {item.number}
+                          </span>{' '}
+                          · {item.categoryLabel}
+                        </p>
+                        <h3 className="mt-3 text-xl sm:text-2xl font-extrabold tracking-tight text-[#12151C] leading-snug">
+                          <button
+                            type="button"
+                            onClick={() => onSelectCase(item)}
+                            className="text-left hover:text-[#1449B8] transition-colors cursor-pointer"
+                          >
+                            {item.title}
+                          </button>
+                        </h3>
+                        <p className="mt-3 text-sm text-[#525D70] leading-[1.78]">
+                          {item.subtitle}
+                        </p>
+
+                        {/* Clean Focal Metric Anchor */}
+                        <div className="mt-6 pt-5 border-t border-[#E6EDF6]">
+                          <p className="font-mono text-2xl sm:text-[1.75rem] font-bold text-[#1449B8] tabular-nums">
+                            {item.heroMetric}
+                          </p>
+                          <p className="mt-1 text-xs text-[#7D889B]">
+                            A810 摄影跨界 6,000万+ PV · A810 Pro 首月京东转化 +269.85%
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-8 pt-5 border-t border-[#E6EDF6] flex flex-wrap items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onSelectCase(item)}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
+                        >
+                          查看站内深度复盘
+                          <ArrowRight className="w-4 h-4 text-[#1449B8]" />
+                        </button>
+                        <a
+                          href={item.externalLinks[0].url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
+                        >
+                          原案卷
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            return (
+              <article
+                key={item.id}
+                className="group bg-white border border-[#E6EDF6] hover:border-[#C8D8EE] rounded-[26px] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-26px_rgba(20,56,128,0.14)]"
+              >
+                <div>
+                  <div
+                    onClick={() => onSelectCase(item)}
+                    className="cursor-pointer overflow-hidden border-b border-[#E6EDF6]"
+                  >
+                    <ResilientImage
+                      src={item.coverImage}
+                      alt={item.title}
+                      fallbackTitle={item.title}
+                      fallbackSubtitle={item.subtitle}
+                      fit={item.coverFit ?? 'cover'}
+                      aspectClass="aspect-[16/9.6]"
+                      className="group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  </div>
+
+                  <div className="p-6 sm:p-7">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-mono text-xs text-[#7D889B] truncate">
+                        <span className="text-[#D4830A] font-semibold">
+                          {item.number}
+                        </span>{' '}
+                        · {item.categoryLabel}
+                      </p>
+                      <span className="font-mono text-xs font-bold text-[#1449B8] tabular-nums shrink-0">
+                        {item.heroMetric}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-2.5 text-lg sm:text-xl font-bold tracking-tight text-[#12151C] leading-snug">
+                      <button
+                        type="button"
+                        onClick={() => onSelectCase(item)}
+                        className="text-left hover:text-[#1449B8] transition-colors cursor-pointer"
+                      >
+                        {item.title}
+                      </button>
+                    </h3>
+
+                    <p className="mt-2.5 text-sm text-[#525D70] leading-[1.72] line-clamp-2">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-7 py-4 border-t border-[#E6EDF6] flex items-center justify-between gap-3 bg-[#F8FBFF]">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCase(item)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
+                  >
+                    阅读策略与 PM 细节
+                    <ArrowRight className="w-4 h-4 text-[#1449B8]" />
+                  </button>
+                  <a
+                    href={item.externalLinks[0].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
+                  >
+                    原案卷
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

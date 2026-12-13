@@ -1,16 +1,21 @@
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { JD_DIMENSIONS } from '../data/portfolioData';
+import { getPortfolioContent } from '../data/portfolioDataEn';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface JdAlignmentSectionProps {
   onInspectCase: (caseId: string) => void;
 }
 
 export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
-  const [activeId, setActiveId] = useState(JD_DIMENSIONS[0].id);
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { jdDimensions } = getPortfolioContent(lang);
+
+  const [activeId, setActiveId] = useState(jdDimensions[0].id);
   const activeDimension =
-    JD_DIMENSIONS.find((item) => item.id === activeId) ?? JD_DIMENSIONS[0];
+    jdDimensions.find((item) => item.id === activeId) ?? jdDimensions[0];
 
   return (
     <section
@@ -25,21 +30,23 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
               01 · Core Capabilities
             </p>
             <h2 className="mt-2.5 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
-              六大核心能力
+              {isEn ? 'Six Core Capabilities' : '六大核心能力'}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#525D70] max-w-md">
-            点选下方模块，快速对照各维度代表战绩与原案证据。
+            {isEn
+              ? 'Select a module below to inspect proven track records and primary case decks.'
+              : '点选下方模块，快速对照各维度代表战绩与原案证据。'}
           </p>
         </div>
 
         {/* Interactive 6-Tab Selector */}
         <div
           role="tablist"
-          aria-label="核心能力模块切换"
+          aria-label={isEn ? 'Core capability modules' : '核心能力模块切换'}
           className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
         >
-          {JD_DIMENSIONS.map((dim) => {
+          {jdDimensions.map((dim) => {
             const isActive = dim.id === activeDimension.id;
             return (
               <button
@@ -71,7 +78,7 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
 
         {/* Streamlined Detail Panel */}
         <motion.div
-          key={activeDimension.id}
+          key={`${lang}-${activeDimension.id}`}
           role="tabpanel"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
@@ -82,7 +89,9 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
             {/* Left: Single Crisp Positioning Statement */}
             <div className="lg:col-span-5 lg:border-r lg:border-[#E6EDF6] lg:pr-8">
               <p className="font-mono text-xs font-medium text-[#D4830A] tabular-nums">
-                能力模块 {activeDimension.number} / 06
+                {isEn
+                  ? `Capability ${activeDimension.number} / 06`
+                  : `能力模块 ${activeDimension.number} / 06`}
               </p>
               <h3 className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-[#12151C] leading-snug">
                 {activeDimension.jdTitle}
@@ -129,7 +138,10 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
                       <span className="font-bold text-[#12151C]">
                         {proof.lead}
                       </span>
-                      <span className="mx-1.5 text-[#CBD5E1]" aria-hidden="true">
+                      <span
+                        className="mx-1.5 text-[#CBD5E1]"
+                        aria-hidden="true"
+                      >
                         —
                       </span>
                       <span className="text-[#525D70]">{proof.detail}</span>
@@ -147,7 +159,7 @@ export function JdAlignmentSection({ onInspectCase }: JdAlignmentSectionProps) {
                   <span className="tactile-orb w-8 h-8 rounded-full flex items-center justify-center text-white">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
-                  查看对应战役复盘
+                  {isEn ? 'Inspect Related Case' : '查看对应战役复盘'}
                 </button>
 
                 <div className="flex flex-wrap items-center gap-4">

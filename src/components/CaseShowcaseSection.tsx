@@ -1,12 +1,9 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import {
-  CASE_CATEGORIES,
-  CaseCategory,
-  CaseStudy,
-  FLAGSHIP_CASES,
-} from '../data/portfolioData';
+import { CaseCategory, CaseStudy } from '../data/portfolioData';
+import { getPortfolioContent } from '../data/portfolioDataEn';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
 interface CaseShowcaseSectionProps {
@@ -16,12 +13,15 @@ interface CaseShowcaseSectionProps {
 export function CaseShowcaseSection({
   onSelectCase,
 }: CaseShowcaseSectionProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { caseCategories, flagshipCases } = getPortfolioContent(lang);
   const [activeCategory, setActiveCategory] = useState<CaseCategory>('all');
 
   const filteredCases =
     activeCategory === 'all'
-      ? FLAGSHIP_CASES
-      : FLAGSHIP_CASES.filter((item) => item.category === activeCategory);
+      ? flagshipCases
+      : flagshipCases.filter((item) => item.category === activeCategory);
 
   return (
     <section id="cases" className="py-16 sm:py-22 bg-white">
@@ -33,20 +33,31 @@ export function CaseShowcaseSection({
               02 · Flagship Campaigns
             </p>
             <h2 className="mt-2.5 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
-              核心品牌事件与{' '}
-              <span className="text-[#D4830A]">S 级项目实证</span>
+              {isEn ? (
+                <>
+                  Flagship Brand Events &amp;{' '}
+                  <span className="text-[#D4830A]">S-Tier Proof</span>
+                </>
+              ) : (
+                <>
+                  核心品牌事件与{' '}
+                  <span className="text-[#D4830A]">S 级项目实证</span>
+                </>
+              )}
             </h2>
             <p className="mt-2.5 text-sm text-[#525D70]">
-              外层速览核心战果，点击任意卡片展开完整策略、PM 风控与成片实证。
+              {isEn
+                ? 'Scan headline outcomes below; open any card for full strategy, PM risk control, and creative proof.'
+                : '外层速览核心战果，点击任意卡片展开完整策略、PM 风控与成片实证。'}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="筛选项目类型"
+            aria-label={isEn ? 'Filter campaign category' : '筛选项目类型'}
             className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#F3F7FD] border border-[#E6EDF6]"
           >
-            {CASE_CATEGORIES.map((cat) => {
+            {caseCategories.map((cat) => {
               const active = cat.id === activeCategory;
               return (
                 <button
@@ -70,7 +81,7 @@ export function CaseShowcaseSection({
 
         {/* Clean Monograph Showcase Grid */}
         <motion.div
-          key={activeCategory}
+          key={`${lang}-${activeCategory}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
@@ -105,7 +116,7 @@ export function CaseShowcaseSection({
                         aria-hidden="true"
                         className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-semibold text-[#12151C] shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200"
                       >
-                        点击展开完整复盘
+                        {isEn ? 'Open Full Case Study' : '点击展开完整复盘'}
                         <ArrowRight className="w-3.5 h-3.5 text-[#1449B8]" />
                       </span>
                     </div>
@@ -137,7 +148,9 @@ export function CaseShowcaseSection({
                             {item.heroMetric}
                           </p>
                           <p className="mt-1 text-xs text-[#7D889B]">
-                            A810 摄影跨界 6,000万+ PV · A810 Pro 首月京东转化 +269.85%
+                            {isEn
+                              ? 'A810 Art Crossover 60M+ PV · A810 Pro Month-1 JD CVR +269.85%'
+                              : 'A810 摄影跨界 6,000万+ PV · A810 Pro 首月京东转化 +269.85%'}
                           </p>
                         </div>
                       </div>
@@ -148,7 +161,7 @@ export function CaseShowcaseSection({
                           onClick={() => onSelectCase(item)}
                           className="inline-flex items-center gap-2 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
                         >
-                          查看站内深度复盘
+                          {isEn ? 'Read Deep Case Review' : '查看站内深度复盘'}
                           <ArrowRight className="w-4 h-4 text-[#1449B8]" />
                         </button>
                         {primaryExternalLink && (
@@ -158,7 +171,7 @@ export function CaseShowcaseSection({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
                           >
-                            原案卷
+                            {isEn ? 'Deck' : '原案卷'}
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </a>
                         )}
@@ -222,11 +235,11 @@ export function CaseShowcaseSection({
                           onClick={() => onSelectCase(item)}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
                         >
-                          查看置换模型复盘
+                          {isEn ? 'Inspect Barter Model' : '查看置换模型复盘'}
                           <ArrowRight className="w-4 h-4 text-[#1449B8]" />
                         </button>
                         <span className="text-xs text-[#7D889B]">
-                          品牌事件与跨界
+                          {isEn ? 'Brand Events & Crossover' : '品牌事件与跨界'}
                         </span>
                       </div>
                     </div>
@@ -299,7 +312,7 @@ export function CaseShowcaseSection({
                     onClick={() => onSelectCase(item)}
                     className="group/cta inline-flex items-center gap-1.5 text-sm font-semibold text-[#12151C] hover:text-[#1449B8] transition-colors cursor-pointer"
                   >
-                    阅读策略与 PM 细节
+                    {isEn ? 'Read Strategy & PM Details' : '阅读策略与 PM 细节'}
                     <ArrowRight className="w-4 h-4 text-[#1449B8] transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                   </button>
                   {primaryExternalLink && (
@@ -309,7 +322,7 @@ export function CaseShowcaseSection({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-[#7D889B] hover:text-[#12151C] transition-colors"
                     >
-                      原案卷
+                      {isEn ? 'Deck' : '原案卷'}
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}

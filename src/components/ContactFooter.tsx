@@ -1,8 +1,14 @@
 import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import { CANDIDATE_PROFILE, PORTFOLIO_ROOT } from '../data/portfolioData';
+import { PORTFOLIO_ROOT } from '../data/portfolioData';
+import { getPortfolioContent } from '../data/portfolioDataEn';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function ContactFooter() {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { candidateProfile } = getPortfolioContent(lang);
+
   const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(
     null
   );
@@ -25,40 +31,64 @@ export function ContactFooter() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!senderName.trim() || !senderContact.trim()) {
-      setFormError('请填写您的称呼以及邮箱或联系方式，以便快速回复。');
+      setFormError(
+        isEn
+          ? 'Please enter your name and email/contact so I can reply promptly.'
+          : '请填写您的称呼以及邮箱或联系方式，以便快速回复。'
+      );
       return;
     }
     setFormError('');
     const subject = encodeURIComponent(
-      `[品牌营销与事件岗位面试邀约] 来自 ${senderName.trim()}`
+      isEn
+        ? `[Brand Marketing & Events Interview] From ${senderName.trim()}`
+        : `[品牌营销与事件岗位面试邀约] 来自 ${senderName.trim()}`
     );
     const body = encodeURIComponent(
-      `黄友情您好：\n\n我是 ${senderName.trim()}（联系方式：${senderContact.trim()}）。\n\n面谈意向与补充说明：\n${
-        interviewNote.trim() || '期待就品牌事件与市场营销岗位进一步交流。'
-      }\n`
+      isEn
+        ? `Hi Aurora,\n\nI'm ${senderName.trim()} (Contact: ${senderContact.trim()}).\n\nTopics & Scheduling:\n${
+            interviewNote.trim() ||
+            'Looking forward to connecting on brand events and marketing opportunities.'
+          }\n`
+        : `黄友情您好：\n\n我是 ${senderName.trim()}（联系方式：${senderContact.trim()}）。\n\n面谈意向与补充说明：\n${
+            interviewNote.trim() || '期待就品牌事件与市场营销岗位进一步交流。'
+          }\n`
     );
     setSubmittedMailto(
-      `mailto:${CANDIDATE_PROFILE.email}?subject=${subject}&body=${body}`
+      `mailto:${candidateProfile.email}?subject=${subject}&body=${body}`
     );
   };
 
   return (
     <footer id="contact" className="bg-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-12 sm:pt-22 sm:pb-16">
-        {/* Sculpted Glacial-Mist Contact Finale Stage echoing the Hero architecture */}
+        {/* Sculpted Glacial-Mist Contact Finale Stage */}
         <div className="rounded-[30px] sm:rounded-[36px] bg-gradient-to-br from-[#EEF4FD] via-[#F7FAFF] to-[#E5EFFC] border border-[#E6EDF6] p-7 sm:p-11 lg:p-14 shadow-[0_20px_56px_-30px_rgba(20,56,128,0.12)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Direct Contact Details */}
             <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold tracking-[0.12em] text-[#1449B8] uppercase">
-                07 · Interview & Direct Contact
+                08 · Interview &amp; Direct Contact
               </p>
               <h2 className="mt-3 text-2xl sm:text-[2rem] font-extrabold tracking-[-0.025em] text-[#12151C] leading-tight">
-                期待与您交流{' '}
-                <span className="text-[#D4830A]">品牌事件与创意合作</span>
+                {isEn ? (
+                  <>
+                    Let&apos;s Talk{' '}
+                    <span className="text-[#D4830A]">
+                      Brand Events &amp; Creative Growth
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    期待与您交流{' '}
+                    <span className="text-[#D4830A]">品牌事件与创意合作</span>
+                  </>
+                )}
               </h2>
               <p className="mt-3 text-sm sm:text-[15px] text-[#525D70] leading-[1.78] max-w-lg">
-                常驻上海，支持上海 / 北京面谈；如需完整 PDF 简历或展开专题交流，欢迎直接联系或一键生成邀约邮件。
+                {isEn
+                  ? 'Based in Shanghai and available for Shanghai / Beijing interviews. Reach out directly for the full PDF resume or generate an intro email in one click.'
+                  : '常驻上海，支持上海 / 北京面谈；如需完整 PDF 简历或展开专题交流，欢迎直接联系或一键生成邀约邮件。'}
               </p>
 
               <div className="mt-8 space-y-3 max-w-md">
@@ -67,18 +97,20 @@ export function ContactFooter() {
                   <div className="flex items-center gap-3 min-w-0">
                     <Phone className="w-4 h-4 text-[#1449B8] shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-[11px] text-[#7D889B]">电话 / 微信同号</p>
+                      <p className="text-[11px] text-[#7D889B]">
+                        {isEn ? 'Phone / WeChat' : '电话 / 微信同号'}
+                      </p>
                       <a
-                        href={`tel:${CANDIDATE_PROFILE.phone}`}
+                        href={`tel:${candidateProfile.phone}`}
                         className="font-mono text-sm font-semibold text-[#12151C] hover:text-[#1449B8] tabular-nums"
                       >
-                        {CANDIDATE_PROFILE.phone}
+                        {candidateProfile.phone}
                       </a>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy(CANDIDATE_PROFILE.phone, 'phone')}
+                    onClick={() => handleCopy(candidateProfile.phone, 'phone')}
                     aria-live="polite"
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-all active:scale-95 cursor-pointer shrink-0 ${
                       copiedField === 'phone'
@@ -89,12 +121,12 @@ export function ContactFooter() {
                     {copiedField === 'phone' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1449B8]" />
-                        已复制
+                        {isEn ? 'Copied' : '已复制'}
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        复制
+                        {isEn ? 'Copy' : '复制'}
                       </>
                     )}
                   </button>
@@ -105,18 +137,20 @@ export function ContactFooter() {
                   <div className="flex items-center gap-3 min-w-0">
                     <Mail className="w-4 h-4 text-[#1449B8] shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-[11px] text-[#7D889B]">电子邮箱</p>
+                      <p className="text-[11px] text-[#7D889B]">
+                        {isEn ? 'Email' : '电子邮箱'}
+                      </p>
                       <a
-                        href={`mailto:${CANDIDATE_PROFILE.email}`}
+                        href={`mailto:${candidateProfile.email}`}
                         className="font-mono text-sm font-semibold text-[#12151C] hover:text-[#1449B8] truncate block"
                       >
-                        {CANDIDATE_PROFILE.email}
+                        {candidateProfile.email}
                       </a>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopy(CANDIDATE_PROFILE.email, 'email')}
+                    onClick={() => handleCopy(candidateProfile.email, 'email')}
                     aria-live="polite"
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-all active:scale-95 cursor-pointer shrink-0 ${
                       copiedField === 'email'
@@ -127,12 +161,12 @@ export function ContactFooter() {
                     {copiedField === 'email' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1449B8]" />
-                        已复制
+                        {isEn ? 'Copied' : '已复制'}
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        复制
+                        {isEn ? 'Copy' : '复制'}
                       </>
                     )}
                   </button>
@@ -146,7 +180,9 @@ export function ContactFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[#12151C] hover:text-[#1449B8] transition-colors underline underline-offset-4 decoration-[#C8D6EA] hover:decoration-[#1449B8]"
                 >
-                  打开原作品集完整归档站
+                  {isEn
+                    ? 'Open Full Original Portfolio Archive'
+                    : '打开原作品集完整归档站'}
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -161,10 +197,14 @@ export function ContactFooter() {
               >
                 <div>
                   <h3 className="text-base font-bold text-[#12151C]">
-                    快速生成面谈邀约邮件
+                    {isEn
+                      ? 'Draft a Quick Interview Invite'
+                      : '快速生成面谈邀约邮件'}
                   </h3>
                   <p className="mt-1 text-xs text-[#7D889B]">
-                    填写基础信息即可一键生成邮件草稿发送至 {CANDIDATE_PROFILE.email}。
+                    {isEn
+                      ? `Fill in basic details to prepare a pre-addressed draft to ${candidateProfile.email}.`
+                      : `填写基础信息即可一键生成邮件草稿发送至 ${candidateProfile.email}。`}
                   </p>
                 </div>
 
@@ -174,14 +214,18 @@ export function ContactFooter() {
                       htmlFor="sender-name"
                       className="block text-xs font-medium text-[#12151C] mb-1.5"
                     >
-                      您的称呼 / 团队
+                      {isEn ? 'Your Name / Team' : '您的称呼 / 团队'}
                     </label>
                     <input
                       id="sender-name"
                       type="text"
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      placeholder="例如：张经理 · 市场品牌部"
+                      placeholder={
+                        isEn
+                          ? 'e.g. Alex · Brand Marketing Team'
+                          : '例如：张经理 · 市场品牌部'
+                      }
                       className="w-full px-3.5 py-2.5 text-sm bg-[#F8FBFF] border border-[#DCE6F5] focus:border-[#1449B8] focus:bg-white focus:outline-none rounded-xl text-[#12151C] transition-colors"
                     />
                   </div>
@@ -190,14 +234,16 @@ export function ContactFooter() {
                       htmlFor="sender-contact"
                       className="block text-xs font-medium text-[#12151C] mb-1.5"
                     >
-                      您的邮箱或联系方式
+                      {isEn ? 'Your Email or Contact' : '您的邮箱或联系方式'}
                     </label>
                     <input
                       id="sender-contact"
                       type="text"
                       value={senderContact}
                       onChange={(e) => setSenderContact(e.target.value)}
-                      placeholder="邮箱 / 飞书 / 电话"
+                      placeholder={
+                        isEn ? 'Email / Lark / Phone' : '邮箱 / 飞书 / 电话'
+                      }
                       className="w-full px-3.5 py-2.5 text-sm bg-[#F8FBFF] border border-[#DCE6F5] focus:border-[#1449B8] focus:bg-white focus:outline-none rounded-xl text-[#12151C] transition-colors"
                     />
                   </div>
@@ -208,14 +254,20 @@ export function ContactFooter() {
                     htmlFor="interview-note"
                     className="block text-xs font-medium text-[#12151C] mb-1.5"
                   >
-                    意向面谈时间或关注议题（选填）
+                    {isEn
+                      ? 'Preferred Time or Topics (Optional)'
+                      : '意向面谈时间或关注议题（选填）'}
                   </label>
                   <textarea
                     id="interview-note"
                     rows={3}
                     value={interviewNote}
                     onChange={(e) => setInterviewNote(e.target.value)}
-                    placeholder="例如：本周四下午线上初面，希望重点交流跨界 IP 事件、品牌文创与 S 级项目操盘经验"
+                    placeholder={
+                      isEn
+                        ? 'e.g. Thursday afternoon intro call covering crossover events, brand IP, and S-tier launch PM'
+                        : '例如：本周四下午线上初面，希望重点交流跨界 IP 事件、品牌文创与 S 级项目操盘经验'
+                    }
                     className="w-full px-3.5 py-2.5 text-sm bg-[#F8FBFF] border border-[#DCE6F5] focus:border-[#1449B8] focus:bg-white focus:outline-none rounded-xl text-[#12151C] resize-none transition-colors"
                   />
                 </div>
@@ -234,7 +286,7 @@ export function ContactFooter() {
                     <span className="tactile-orb w-8 h-8 rounded-full flex items-center justify-center text-white">
                       <Mail className="w-3.5 h-3.5" />
                     </span>
-                    生成面谈邀约草稿
+                    {isEn ? 'Generate Email Draft' : '生成面谈邀约草稿'}
                   </button>
 
                   {submittedMailto && (
@@ -242,7 +294,9 @@ export function ContactFooter() {
                       href={submittedMailto}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1449B8] hover:text-[#0E3791] underline underline-offset-4"
                     >
-                      已就绪，点击唤起邮件客户端发送
+                      {isEn
+                        ? 'Ready — click to open mail app'
+                        : '已就绪，点击唤起邮件客户端发送'}
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   )}
@@ -255,7 +309,9 @@ export function ContactFooter() {
         {/* Quiet Minimal Footer Bar */}
         <div className="mt-12 pt-6 border-t border-[#E6EDF6] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#7D889B]">
           <p>
-            © 2026 黄友情 Aurora · 品牌事件策略 · 跨界 IP 营销 · S 级项目全链路操盘
+            {isEn
+              ? '© 2026 Aurora Huang · Brand Event Strategy · Crossover IP · S-Tier GTM Leadership'
+              : '© 2026 黄友情 Aurora · 品牌事件策略 · 跨界 IP 营销 · S 级项目全链路操盘'}
           </p>
           <p className="font-mono tabular-nums">
             SHANGHAI · BEIJING · PORTFOLIO

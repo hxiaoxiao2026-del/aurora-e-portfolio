@@ -2,16 +2,13 @@ import { ArrowDownRight, ArrowUpRight, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import {
-  CANDIDATE_PROFILE,
   PORTFOLIO_WORKS_URL,
-  SELECTED_BRANDS,
   SelectedBrandItem,
 } from '../data/portfolioData';
+import { getPortfolioContent } from '../data/portfolioDataEn';
+import { useLanguage } from '../i18n/LanguageContext';
 
-// Curated 8 flagship client brands displayed cleanly on pure white
-const HERO_FEATURED_BRANDS = SELECTED_BRANDS.slice(0, 8);
-
-const HERO_EQUILIBRIUM_PILLARS = [
+const HERO_EQUILIBRIUM_PILLARS_ZH = [
   {
     index: '01',
     value: '3亿+',
@@ -42,20 +39,51 @@ const HERO_EQUILIBRIUM_PILLARS = [
   },
 ] as const;
 
+const HERO_EQUILIBRIUM_PILLARS_EN = [
+  {
+    index: '01',
+    value: '300M+',
+    label: 'Integrated O2O Campaign Impressions',
+    note: 'A810 Art Crossover 60M+ PV · PHOTOFAIRS & Ctrip 320 Stores',
+    offsetClass: 'sm:-translate-x-4',
+  },
+  {
+    index: '02',
+    value: '11 SKUs',
+    label: 'S-Tier Domestic & Global Launches',
+    note: 'Up to RMB 3M+ Single-SKU Budget · 10+ Vendors · 52 Core Decks',
+    offsetClass: 'sm:translate-x-4',
+  },
+  {
+    index: '03',
+    value: '+269.85%',
+    label: 'Verified Post-Audit Conversion Lift',
+    note: 'A810 Pro JD Conversion +269.85% / Tmall +115.63%',
+    offsetClass: 'sm:-translate-x-3',
+  },
+  {
+    index: '04',
+    value: '30+ / 17 Films',
+    label: '4A Pitches & Curated Brand Films',
+    note: 'National Celebrity TVCs × B2B Precision Medical & Heavy Industry',
+    offsetClass: 'sm:translate-x-3',
+  },
+] as const;
+
 function SeamlessBrandMark({
   brand,
   onHover,
   onLeave,
 }: {
   brand: SelectedBrandItem;
-  onHover: (brand: SelectedBrandItem) => void;
+  onHover: (brandId: string) => void;
   onLeave: () => void;
 }) {
   const [imgError, setImgError] = useState(false);
 
   return (
     <div
-      onMouseEnter={() => onHover(brand)}
+      onMouseEnter={() => onHover(brand.id)}
       onMouseLeave={onLeave}
       title={`${brand.name} · ${brand.roleNote}`}
       className="group flex items-center justify-center h-12 sm:h-14 px-2 transition-all duration-300 ease-out group-hover/brands:opacity-38 hover:!opacity-100 hover:-translate-y-0.5 cursor-default"
@@ -79,9 +107,18 @@ function SeamlessBrandMark({
 }
 
 export function HeroSection() {
-  const [hoveredBrand, setHoveredBrand] = useState<SelectedBrandItem | null>(
-    null
-  );
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { candidateProfile, selectedBrands } = getPortfolioContent(lang);
+  const heroFeaturedBrands = selectedBrands.slice(0, 8);
+  const pillars = isEn
+    ? HERO_EQUILIBRIUM_PILLARS_EN
+    : HERO_EQUILIBRIUM_PILLARS_ZH;
+
+  const [hoveredBrandId, setHoveredBrandId] = useState<string | null>(null);
+  const hoveredBrand = hoveredBrandId
+    ? heroFeaturedBrands.find((b) => b.id === hoveredBrandId) ?? null
+    : null;
 
   return (
     <section
@@ -115,8 +152,8 @@ export function HeroSection() {
               <div className="inline-flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-white shadow-[0_4px_12px_rgba(20,56,128,0.10)] bg-white shrink-0">
                   <img
-                    src={CANDIDATE_PROFILE.portraitUrl}
-                    alt="黄友情 Aurora 头像"
+                    src={candidateProfile.portraitUrl}
+                    alt={isEn ? 'Aurora Huang portrait' : '黄友情 Aurora 头像'}
                     referrerPolicy="no-referrer"
                     loading="eager"
                     className="w-full h-full object-cover object-top"
@@ -124,38 +161,64 @@ export function HeroSection() {
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-[#525D70]">
                   <span className="font-semibold text-[#12151C]">
-                    {CANDIDATE_PROFILE.name} {CANDIDATE_PROFILE.englishName}
+                    {isEn
+                      ? candidateProfile.name
+                      : `${candidateProfile.name} ${candidateProfile.englishName}`}
                   </span>
                   <span className="text-[#B8C4D8]" aria-hidden="true">
                     ·
                   </span>
-                  <span>{CANDIDATE_PROFILE.roleBadge}</span>
+                  <span>{candidateProfile.roleBadge}</span>
                 </div>
               </div>
 
               {/* Monumental Kohen-Inspired Dual-Tone Display Headline */}
-              <h1 className="mt-7 text-[clamp(2.2rem,3.8vw,3.55rem)] font-extrabold tracking-[-0.036em] text-[#12151C] leading-[1.12]">
-                以 4A 创意审美
-                <br />
-                <span className="text-[#D4830A]">与 S 级 PM 掌控力</span>
-                <br />
-                操盘高声量品牌事件
-              </h1>
+              {isEn ? (
+                <h1 className="mt-7 text-[clamp(2rem,3.4vw,3.15rem)] font-extrabold tracking-[-0.032em] text-[#12151C] leading-[1.12]">
+                  4A Creative Craft
+                  <br />
+                  <span className="text-[#D4830A]">& S-Tier PM Rigor</span>
+                  <br />
+                  for High-Impact Brand Events
+                </h1>
+              ) : (
+                <h1 className="mt-7 text-[clamp(2.2rem,3.8vw,3.55rem)] font-extrabold tracking-[-0.036em] text-[#12151C] leading-[1.12]">
+                  以 4A 创意审美
+                  <br />
+                  <span className="text-[#D4830A]">与 S 级 PM 掌控力</span>
+                  <br />
+                  操盘高声量品牌事件
+                </h1>
+              )}
 
               {/* Signature 3-Word Executive Cadence */}
               <p className="mt-5 text-[15px] sm:text-[17px] font-bold tracking-[0.04em] text-[#12151C]">
-                年度策略.{' '}
-                <span className="text-[#D4830A]">跨界破圈.</span>{' '}
-                量化增长.
+                {isEn ? (
+                  <>
+                    Annual Strategy.{' '}
+                    <span className="text-[#D4830A]">Crossover Reach.</span>{' '}
+                    Measurable Growth.
+                  </>
+                ) : (
+                  <>
+                    年度策略.{' '}
+                    <span className="text-[#D4830A]">跨界破圈.</span>{' '}
+                    量化增长.
+                  </>
+                )}
               </p>
 
               {/* Editorial Micro-Context & Lead */}
               <div className="mt-8 pt-6 border-t border-[#D9E4F4]/80 max-w-xl">
                 <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-[#7D889B] uppercase">
-                  8 年+ 甲乙方实战 · 上海 / 北京 · 南昌大学 211
+                  {isEn
+                    ? '8+ Yrs Brand & 4A · Shanghai / Beijing · Nanchang Univ. (211)'
+                    : '8 年+ 甲乙方实战 · 上海 / 北京 · 南昌大学 211'}
                 </p>
                 <p className="mt-2 text-sm sm:text-[15px] text-[#4A5568] leading-[1.78]">
-                  4A 明星与 To B 精密工业叙事底座 × 小米生态链 11 款 S 级产品全案操盘，兼具年度事件统筹、权益置换、IP 文创与 AI 活原型交付力。
+                  {isEn
+                    ? 'Combining 4A celebrity & precision B2B storytelling with 11 S-tier Xiaomi ecosystem launches—spanning annual event architecture, barter partnerships, brand IP, and live AI prototypes.'
+                    : '4A 明星与 To B 精密工业叙事底座 × 小米生态链 11 款 S 级产品全案操盘，兼具年度事件统筹、权益置换、IP 文创与 AI 活原型交付力。'}
                 </p>
               </div>
 
@@ -168,7 +231,9 @@ export function HeroSection() {
                   <span className="tactile-orb w-10 h-10 rounded-full flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-[1.04]">
                     <ArrowDownRight className="w-4 h-4" />
                   </span>
-                  <span>浏览核心战役实证</span>
+                  <span>
+                    {isEn ? 'Explore Flagship Campaigns' : '浏览核心战役实证'}
+                  </span>
                 </a>
 
                 <a
@@ -177,7 +242,7 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525D70] hover:text-[#1449B8] transition-colors underline underline-offset-4 decoration-[#C8D6EA] hover:decoration-[#1449B8]"
                 >
-                  作品集原文档
+                  {isEn ? 'Full Archive Deck' : '作品集原文档'}
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
@@ -192,7 +257,7 @@ export function HeroSection() {
               />
 
               <div className="relative space-y-3.5 sm:px-4">
-                {HERO_EQUILIBRIUM_PILLARS.map((pillar, idx) => (
+                {pillars.map((pillar, idx) => (
                   <motion.div
                     key={pillar.index}
                     initial={{ opacity: 0, y: 14 }}
@@ -225,7 +290,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Part 2: Seamless Pure-White Editorial Brand Showcase (Kohen Avocats "Ils parlent de nous" Rhythm) */}
+        {/* Part 2: Seamless Pure-White Editorial Brand Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -233,8 +298,21 @@ export function HeroSection() {
           className="pt-14 sm:pt-18 pb-2 text-center"
         >
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#12151C]">
-            历年服务与协同{' '}
-            <span className="text-[#D4830A] italic font-bold">头部品牌</span>
+            {isEn ? (
+              <>
+                Flagship Brands{' '}
+                <span className="text-[#D4830A] italic font-bold">
+                  Served &amp; Collaborated
+                </span>
+              </>
+            ) : (
+              <>
+                历年服务与协同{' '}
+                <span className="text-[#D4830A] italic font-bold">
+                  头部品牌
+                </span>
+              </>
+            )}
           </h2>
 
           <div className="mt-4 flex justify-center">
@@ -245,18 +323,20 @@ export function HeroSection() {
               <span className="w-4 h-4 rounded-full bg-[#1449B8] text-white flex items-center justify-center shrink-0">
                 <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
               </span>
-              观看精选 4A 影视与品牌成片
+              {isEn
+                ? 'Watch Curated 4A & Brand Films'
+                : '观看精选 4A 影视与品牌成片'}
             </a>
           </div>
 
           {/* All 8 Official Brand Logos Floating Borderlessly on Pure White */}
           <div className="group/brands mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-x-5 gap-y-6 items-center">
-            {HERO_FEATURED_BRANDS.map((brand) => (
+            {heroFeaturedBrands.map((brand) => (
               <SeamlessBrandMark
                 key={brand.id}
                 brand={brand}
-                onHover={setHoveredBrand}
-                onLeave={() => setHoveredBrand(null)}
+                onHover={setHoveredBrandId}
+                onLeave={() => setHoveredBrandId(null)}
               />
             ))}
           </div>
@@ -271,6 +351,8 @@ export function HeroSection() {
                 <span className="mx-2 text-[#CBD5E1]">·</span>
                 <span className="text-[#525D70]">{hoveredBrand.roleNote}</span>
               </>
+            ) : isEn ? (
+              'Spanning consumer tech, precision medical, global industry & mass FMCG'
             ) : (
               '跨越消费科技、精密医疗、全球制造与国民消费领域'
             )}

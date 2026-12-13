@@ -1,6 +1,5 @@
 import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import { PORTFOLIO_ROOT } from '../data/portfolioData';
 import { getPortfolioContent } from '../data/portfolioDataEn';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -171,20 +170,6 @@ export function ContactFooter() {
                     )}
                   </button>
                 </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-xs sm:text-sm">
-                <a
-                  href={PORTFOLIO_ROOT}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#12151C] hover:text-[#1449B8] transition-colors underline underline-offset-4 decoration-[#C8D6EA] hover:decoration-[#1449B8]"
-                >
-                  {isEn
-                    ? 'Open Full Original Portfolio Archive'
-                    : '打开原作品集完整归档站'}
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
               </div>
             </div>
 

@@ -212,8 +212,8 @@ export function HeroSection() {
               <div className="mt-8 pt-6 border-t border-[#D9E4F4]/80 max-w-xl">
                 <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-[#7D889B] uppercase">
                   {isEn
-                    ? '8+ Yrs Brand & 4A · Shanghai / Beijing · Nanchang Univ. (211)'
-                    : '8 年+ 甲乙方实战 · 上海 / 北京 · 南昌大学 211'}
+                    ? '8+ Yrs Brand & 4A · Shanghai / Beijing / Shenzhen · Nanchang Univ. (211)'
+                    : '8 年+ 甲乙方实战 · 上海 / 北京 / 深圳 · 南昌大学 211'}
                 </p>
                 <p className="mt-2 text-sm sm:text-[15px] text-[#4A5568] leading-[1.78]">
                   {isEn
